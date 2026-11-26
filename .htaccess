@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /index veya /index.html isteklerini ana sayfaya (/) yönlendir
+    RewriteCond %{THE_REQUEST} \s/+index(?:\.html)?[\s?] [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # .html uzantılı istekleri uzantısız adrese yönlendir
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # Klasör olmayan URL'lerde sondaki / işaretini kaldır
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # Uzantısız URL'leri karşılık gelen .html dosyasına eşle
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
