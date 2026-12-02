@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petshop Web Paketleri | Alaz Development</title>
+    <meta name="description"
+        content="Eskişehir ve Türkiye geneli petshop işletmeleri için 10 günde anahtar teslim vitrin sitesi, yönetim panelli Petshop CMS ve isteğe bağlı yazılım güncelleme lisansı.">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- İkonlar (Phosphor Icons 2.1.2) -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
+
+    <style>
+        /* --- Sayfa Kabuğu & Ambient Glow --- */
+        .petshop-page {
+            padding-top: 140px;
+            padding-bottom: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .petshop-page::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: -12%;
+            width: 48vw;
+            height: 48vw;
+            max-width: 720px;
+            max-height: 720px;
+            background: radial-gradient(circle, rgba(255, 87, 34, 0.14) 0%, rgba(11, 12, 16, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petshop-page::after {
+            content: '';
+            position: absolute;
+            top: 38%;
+            right: -12%;
+            width: 42vw;
+            height: 42vw;
+            max-width: 640px;
+            max-height: 640px;
+            background: radial-gradient(circle, rgba(243, 156, 18, 0.1) 0%, rgba(11, 12, 16, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petshop-page > .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-section {
+            margin-bottom: 6rem;
+        }
+
+        .page-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-anchor {
+            scroll-margin-top: 110px;
+        }
+
+        /* --- Buton İkon Hizalama --- */
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+        }
+
+        .btn-icon i {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* --- Üst Hero / Alt Sayfa Başlığı --- */
+        .petshop-hero {
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 5.5rem auto;
+            animation: fadeUp 0.9s ease-out;
+        }
+
+        .eyebrow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-gold);
+            background: rgba(243, 156, 18, 0.1);
+            border: 1px solid rgba(243, 156, 18, 0.28);
+            border-radius: 50px;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .eyebrow-badge i {
+            font-size: 1.05rem;
+        }
+
+        .petshop-hero h1 {
+            font-size: 3.35rem;
+            line-height: 1.18;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .petshop-hero-desc {
+            font-size: 1.2rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .petshop-hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* --- Paket Kartları (Sistem 1 & 2) --- */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--bg-color-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 87, 34, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 87, 34, 0.14);
+        }
+
+        .package-card.featured {
+            background: linear-gradient(180deg, rgba(255, 87, 34, 0.08) 0%, var(--bg-color-light) 36%);
+            border: 1px solid rgba(255, 87, 34, 0.48);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), 0 0 28px rgba(255, 87, 34, 0.12);
+        }
+
+        .package-card.featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-flame);
+        }
+
+        .package-card.featured:hover {
+            border-color: var(--accent-orange);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(255, 87, 34, 0.24);
+        }
+
+        .package-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .package-kicker {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        .package-badge-featured {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--gradient-flame);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px var(--accent-orange-glow);
+        }
+
+        .package-badge-subtle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+        }
+
+        .package-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-price-box {
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .package-price {
+            font-size: 2.85rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .package-meta-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .package-meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .package-meta-pill i {
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .package-lead {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: #d6dae5;
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .feature-list li i {
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+            margin-top: 0.15rem;
+            flex-shrink: 0;
+        }
+
+        .package-card.featured .feature-list li i {
+            color: var(--accent-orange);
+        }
+
+        .feature-list strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .package-cta {
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        .package-cta a {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- Hızlı Karşılaştırma Tablosu --- */
+        .comparison-wrapper {
+            margin-top: 3.5rem;
+        }
+
+        .comparison-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .comparison-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .comparison-header h3 i {
+            color: var(--accent-gold);
+        }
+
+        .comparison-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .comparison-card {
+            background: var(--bg-color-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .comparison-table thead th {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .comparison-table thead th.col-cms {
+            background: rgba(255, 87, 34, 0.1);
+            color: #ffffff;
+        }
+
+        .comparison-table tbody td {
+            padding: 1.05rem 1.5rem;
+            font-size: 0.96rem;
+            color: #d6dae5;
+            border-bottom: 1px solid var(--glass-border);
+            vertical-align: middle;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .comparison-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--text-main);
+            width: 36%;
+        }
+
+        .comparison-table tbody td.col-cms {
+            background: rgba(255, 87, 34, 0.035);
+        }
+
+        .table-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .table-status.yes {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .table-status.yes i {
+            color: var(--accent-gold);
+            font-size: 1.15rem;
+        }
+
+        .table-status.cms-yes i {
+            color: var(--accent-orange);
+        }
+
+        .table-status.no {
+            color: var(--text-muted);
+            opacity: 0.72;
+        }
+
+        .table-status.no i {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .table-price-row td {
+            background: rgba(255, 255, 255, 0.02);
+            font-weight: 700;
+        }
+
+        .table-price-val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* --- Sistem 3: Yazılım Güncelleme Lisansı --- */
+        .license-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .license-card {
+            background: var(--bg-color-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .license-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 87, 34, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 87, 34, 0.12);
+        }
+
+        .license-card.license-cms {
+            border-color: rgba(243, 156, 18, 0.32);
+            background: linear-gradient(180deg, rgba(243, 156, 18, 0.05) 0%, var(--bg-color-light) 45%);
+        }
+
+        .license-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .license-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255, 87, 34, 0.12);
+            border: 1px solid rgba(255, 87, 34, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .license-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.3rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .license-card h3 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .license-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .license-price span.period {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            -webkit-text-fill-color: var(--text-muted);
+        }
+
+        .license-note {
+            margin-top: 2rem;
+            background: rgba(243, 156, 18, 0.06);
+            border: 1px solid rgba(243, 156, 18, 0.24);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            color: #d6dae5;
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+
+        .license-note i {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        .license-note strong {
+            color: var(--text-main);
+        }
+
+        /* --- 10 Günde 3 Adımda Teslimat Süreci --- */
+        .step-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .step-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-card .service-icon {
+            margin-bottom: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: rgba(255, 87, 34, 0.1);
+            border: 1px solid rgba(255, 87, 34, 0.22);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+        }
+
+        .step-number {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent-orange);
+            background: rgba(255, 87, 34, 0.12);
+            border: 1px solid rgba(255, 87, 34, 0.25);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+        }
+
+        /* --- Şeffaflık & Teslimat Koşulları Kutusu --- */
+        .transparency-box {
+            padding: 3rem 3.5rem;
+        }
+
+        .transparency-header {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .transparency-header i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .transparency-header h2 {
+            margin: 0;
+            font-size: 1.75rem;
+            color: var(--text-main);
+        }
+
+        .transparency-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            padding-left: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        .transparency-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.4rem 1.5rem;
+            margin-bottom: 0 !important;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .transparency-item:hover {
+            border-color: rgba(255, 87, 34, 0.35);
+        }
+
+        .transparency-item i {
+            font-size: 1.35rem;
+            color: var(--accent-orange);
+            margin-top: 0.15rem;
+            flex-shrink: 0;
+        }
+
+        .transparency-item p {
+            margin-bottom: 0 !important;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: #d6dae5;
+        }
+
+        .transparency-item strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 1.02rem;
+        }
+
+        /* --- Alt İletişim (CTA) Bölümü --- */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.12) 0%, var(--bg-color-light) 55%, rgba(243, 156, 18, 0.1) 100%);
+            border: 1px solid rgba(255, 87, 34, 0.35);
+            border-radius: 20px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38), 0 0 30px rgba(255, 87, 34, 0.1);
+        }
+
+        .cta-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: var(--gradient-flame);
+            color: #ffffff;
+            font-size: 1.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 24px var(--accent-orange-glow);
+        }
+
+        .cta-box h2 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- Mobil Uyumluluk --- */
+        @media (max-width: 1120px) {
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav ul li a {
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .packages-grid,
+            .license-grid,
+            .transparency-list {
+                grid-template-columns: 1fr;
+            }
+
+            .petshop-hero h1 {
+                font-size: 2.6rem;
+            }
+
+            .transparency-box {
+                padding: 2.25rem 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            .petshop-page {
+                padding-top: 120px;
+                padding-bottom: 4.5rem;
+            }
+
+            .page-section {
+                margin-bottom: 4.25rem;
+            }
+
+            .petshop-hero {
+                margin-bottom: 4rem;
+            }
+
+            .petshop-hero h1 {
+                font-size: 2.15rem;
+            }
+
+            .petshop-hero-desc {
+                font-size: 1.05rem;
+            }
+
+            .section-title {
+                font-size: 1.95rem;
+            }
+
+            .package-card,
+            .license-card {
+                padding: 1.75rem 1.4rem;
+            }
+
+            .package-price {
+                font-size: 2.35rem;
+            }
+
+            .license-price {
+                font-size: 1.9rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .transparency-box {
+                padding: 1.75rem 1.35rem;
+            }
+
+            .transparency-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .cta-box {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .cta-box h2 {
+                font-size: 1.8rem;
+            }
+
+            .comparison-table thead {
+                display: none;
+            }
+
+            .comparison-table,
+            .comparison-table tbody {
+                display: block;
+                width: 100%;
+            }
+
+            .comparison-table tbody tr {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                padding: 1.15rem 1.2rem;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .comparison-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .comparison-table tbody td {
+                display: block;
+                padding: 0;
+                border-bottom: none;
+                font-size: 0.9rem;
+            }
+
+            .comparison-table tbody td:first-child {
+                grid-column: 1 / -1;
+                width: 100%;
+                font-size: 0.98rem;
+                padding-bottom: 0.35rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .comparison-table tbody td.col-cms {
+                background: transparent;
+            }
+
+            .comparison-table tbody td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                margin-bottom: 0.3rem;
+            }
+
+            .comparison-table tbody td.col-cms[data-label]::before {
+                color: var(--accent-gold);
+            }
+
+            .petshop-hero-actions .btn-primary,
+            .petshop-hero-actions .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/" class="logo-wrapper">
+                <img src="assets/img/logo.png" alt="Alaz Development Logo">
+                <span class="logo-text text-gradient">Alaz<span style="color: white">Development</span></span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="/#hizmetler">Hizmetlerimiz</a></li>
+                    <li><a href="/">Projeler</a></li>
+                    <li><a href="uygulamalar">Uygulamalar</a></li>
+                    <li><a href="petshop-paketleri" style="color: white">Petshop Paketleri</a></li>
+                    <li><a href="gizlilik-sozlesmesi">Gizlilik Sözleşmesi</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="legal-page petshop-page">
+        <div class="container">
+
+            <!-- A) Sayfa Üst Giriş (Hero) -->
+            <section class="petshop-hero" aria-label="Petshop Web Çözümleri Giriş">
+                <div class="eyebrow-badge">
+                    <i class="ph ph-paw-print"></i>
+                    PETSHOP WEB ÇÖZÜMLERİ
+                </div>
+                <h1>
+                    Petshop İşletmeleri İçin
+                    <span class="text-gradient">Anahtar Teslim Web Sistemleri</span>
+                </h1>
+                <p class="petshop-hero-desc">
+                    İster hızlı ve sade vitrin sitesi, ister tüm kontrolün sizde olduğu yönetim panelli CMS altyapısı.
+                    10 günde anahtar teslim, şeffaf fiyatlandırma.
+                </p>
+                <div class="petshop-hero-actions">
+                    <a href="#paketler" class="btn-primary btn-icon">
+                        <i class="ph ph-stack"></i>
+                        Paketleri İncele
+                    </a>
+                    <a href="#guncelleme-lisansi" class="btn-secondary btn-icon">
+                        <i class="ph ph-arrows-clockwise"></i>
+                        Güncelleme Lisansı
+                    </a>
+                </div>
+            </section>
+
+            <!-- B) Sistem 1 & Sistem 2 — İki Ana Paket -->
+            <section id="paketler" class="page-section section-anchor">
+                <div class="section-header">
+                    <h2 class="section-title">Mağazanız İçin <span class="text-gradient">İki Ana Sistem</span></h2>
+                    <p class="section-desc">
+                        Eskişehir ve Türkiye geneli petshop işletmelerinin ihtiyaçlarına göre hazırlanmış,
+                        hızlı yayına alınan profesyonel web paketleri.
+                    </p>
+                </div>
+
+                <div class="packages-grid">
+
+                    <!-- PAKET 1 — Standart Vitrin Paketi -->
+                    <article class="package-card">
+                        <div class="package-top-row">
+                            <span class="package-kicker">PAKET 1</span>
+                            <span class="package-badge-subtle">
+                                <i class="ph ph-storefront"></i>
+                                Hızlı &amp; Sade Vitrin
+                            </span>
+                        </div>
+
+                        <h3 class="package-name">Standart Vitrin Paketi</h3>
+
+                        <div class="package-price-box">
+                            <div class="package-price">11.000 TL</div>
+                            <div class="package-meta-list">
+                                <span class="package-meta-pill">
+                                    <i class="ph ph-wallet"></i>
+                                    %50 Başlangıçta • %50 Teslimde
+                                </span>
+                                <span class="package-meta-pill">
+                                    <i class="ph ph-clock"></i>
+                                    10 Günde Anahtar Teslim
+                                </span>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>1 Yıl <strong>.com.tr</strong> veya <strong>.com</strong> Domain + Hosting + SSL +
+                                    1 adet <strong>info@</strong> Kurumsal E-posta</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Logonuza ve renklerinize özel <strong>%100 Mobil Uyumlu</strong> vitrin tasarımı</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Üst duyuru bandı, ürün kategorileri, hizmetler, çalışılan markalar ve çalışma saatleri</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span><strong>Canlı Google Yorumları</strong> (yalnızca 4 ve 5 yıldızlı yorumlar otomatik yayınlanır)</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Tek Tıkla WhatsApp &amp; Google Harita Yol Tarifi + Spam Korumalı İletişim Formu</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Google Haritalar profil bağlantısı &amp; Temel Yerel SEO uyumu</span>
+                            </li>
+                        </ul>
+
+                        <div class="package-cta">
+                            <a href="https://wa.me/905453551531?text=Merhaba%2C%20Standart%20Vitrin%20Paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                                target="_blank" rel="noopener noreferrer"
+                                class="btn-secondary btn-icon">
+                                <i class="ph ph-whatsapp-logo"></i>
+                                Standart Vitrin İçin İletişime Geç
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- PAKET 2 — Petshop CMS Paketi -->
+                    <article class="package-card featured">
+                        <div class="package-top-row">
+                            <span class="package-kicker">PAKET 2</span>
+                            <span class="package-badge-featured">
+                                <i class="ph ph-crown-simple"></i>
+                                Yönetim Panelli • Üst Paket
+                            </span>
+                        </div>
+
+                        <h3 class="package-name">Petshop CMS Paketi (Yönetim Panelli)</h3>
+
+                        <div class="package-price-box">
+                            <div class="package-price text-gradient">21.000 TL</div>
+                            <div class="package-meta-list">
+                                <span class="package-meta-pill">
+                                    <i class="ph ph-wallet"></i>
+                                    %50 Başlangıçta • %50 Teslimde
+                                </span>
+                                <span class="package-meta-pill">
+                                    <i class="ph ph-clock"></i>
+                                    10 Günde Anahtar Teslim
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="package-lead">
+                            <i class="ph ph-plus-circle"></i>
+                            Standart Vitrin özelliklerinin tamamına ek olarak:
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span><strong>Kolay Türkçe Yönetim Paneli (CMS):</strong> İstediğiniz zaman tüm site
+                                    ayarlarını ve içerikleri kendiniz düzenleyin</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span><strong>5 Adet Hazır Tema Seçimi:</strong> 5 farklı tasarım teması arasında
+                                    dilediğiniz zaman geçiş yapın</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span><strong>Canlı Tasarım Renkleri Özelleştirme:</strong> Site renklerini marka
+                                    kimliğinize göre panelden kendiniz değiştirin</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span><strong>Ürün Ekleme &amp; Düzenleme:</strong> Ürünlerinizi, fotoğraflarınızı,
+                                    kategorilerinizi ve açıklamalarınızı kendiniz yönetin</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>1 Yıl <strong>.com.tr / .com</strong> Domain + Hosting + SSL + Kurumsal Mail +
+                                    Canlı 4–5 Yıldız Google Yorumları + Tek Tıkla WhatsApp + Google Harita &amp; Yerel SEO</span>
+                            </li>
+                        </ul>
+
+                        <div class="package-cta">
+                            <a href="https://wa.me/905453551531?text=Merhaba%2C%20Petshop%20CMS%20Paketi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                                target="_blank" rel="noopener noreferrer"
+                                class="btn-primary btn-icon">
+                                <i class="ph ph-whatsapp-logo"></i>
+                                Petshop CMS İçin İletişime Geç
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Hızlı Karşılaştırma Tablosu -->
+                <div class="comparison-wrapper">
+                    <div class="comparison-header">
+                        <h3>
+                            <i class="ph ph-table"></i>
+                            Hızlı Karşılaştırma Tablosu
+                        </h3>
+                        <p>Standart Vitrin ve Petshop CMS paketlerinin temel farklarını tek bakışta inceleyin.</p>
+                    </div>
+
+                    <div class="comparison-card">
+                        <div class="table-scroll">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Özellik</th>
+                                        <th>Standart Vitrin</th>
+                                        <th class="col-cms">Petshop CMS (Yönetim Panelli)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Yönetim Paneli</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status no">
+                                                <i class="ph ph-x-circle"></i>
+                                                Yok
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Türkçe Yönetim Paneli (CMS)
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5 Tema Seçimi</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status no">
+                                                <i class="ph ph-x-circle"></i>
+                                                Yok
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                5 Hazır Tema Arasında Geçiş
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Canlı Renk Düzenleme</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status no">
+                                                <i class="ph ph-x-circle"></i>
+                                                Yok
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Panelden Canlı Özelleştirme
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ürün Ekleme / Düzenleme</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status no">
+                                                <i class="ph ph-x-circle"></i>
+                                                Yok
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Ürün, Fotoğraf &amp; Kategori Yönetimi
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>1 Yıl Domain / Hosting / SSL</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Dahil (+ info@ Mail)
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Dahil (+ Kurumsal Mail)
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Google Yorumları &amp; WhatsApp</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Dahil (4–5 Yıldız &amp; Tek Tık)
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-check-circle"></i>
+                                                Dahil (4–5 Yıldız &amp; Tek Tık)
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Teslim Süresi</td>
+                                        <td data-label="Standart Vitrin">
+                                            <span class="table-status yes">
+                                                <i class="ph ph-clock"></i>
+                                                10 Gün
+                                            </span>
+                                        </td>
+                                        <td class="col-cms" data-label="Petshop CMS">
+                                            <span class="table-status yes cms-yes">
+                                                <i class="ph ph-clock"></i>
+                                                10 Gün
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-price-row">
+                                        <td>Fiyat</td>
+                                        <td data-label="Standart Vitrin"><span class="table-price-val">11.000 TL</span></td>
+                                        <td class="col-cms" data-label="Petshop CMS"><span class="table-price-val text-gradient">21.000 TL</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- C) Sistem 3 — İsteğe Bağlı Yazılım Güncelleme Lisansı -->
+            <section id="guncelleme-lisansi" class="page-section section-anchor">
+                <div class="section-header">
+                    <div class="eyebrow-badge" style="margin-bottom: 1.1rem;">
+                        <i class="ph ph-arrows-clockwise"></i>
+                        SİSTEM 3 • 1. YIL SONUNDA
+                    </div>
+                    <h2 class="section-title">
+                        İsteğe Bağlı <span class="text-gradient">Yazılım Güncelleme Lisansı</span>
+                    </h2>
+                    <p class="section-desc">
+                        1. yıl sonunda tamamen isteğe bağlı olarak tercih edilebilir; yenilenmediği durumda web siteniz
+                        mevcut haliyle çalışmaya devam eder.
+                    </p>
+                </div>
+
+                <div class="license-grid">
+
+                    <!-- Kart 1 — Standart Vitrin Güncelleme Lisansı -->
+                    <article class="license-card">
+                        <div class="license-header">
+                            <div class="license-icon">
+                                <i class="ph ph-shield-check"></i>
+                            </div>
+                            <span class="license-tag">İsteğe Bağlı</span>
+                        </div>
+
+                        <h3>Standart Vitrin Güncelleme Lisansı</h3>
+                        <div class="license-price">
+                            1.500 TL <span class="period">/ Yıl</span>
+                        </div>
+
+                        <ul class="feature-list" style="margin-bottom: 0;">
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Yazılıma eklenen yeni özellikleri web sitenizde kullanabilme</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Güvenlik ve uyumluluk güncellemeleri</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Performans ve sistem iyileştirmeleri</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Kart 2 — Petshop CMS Güncelleme Lisansı -->
+                    <article class="license-card license-cms">
+                        <div class="license-header">
+                            <div class="license-icon">
+                                <i class="ph ph-swatches"></i>
+                            </div>
+                            <span class="license-tag">CMS Özel • İsteğe Bağlı</span>
+                        </div>
+
+                        <h3>Petshop CMS Güncelleme Lisansı</h3>
+                        <div class="license-price text-gradient">
+                            3.000 TL <span class="period">/ Yıl</span>
+                        </div>
+
+                        <ul class="feature-list" style="margin-bottom: 0;">
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Yazılıma eklenen yeni özellikleri web sitenizde kullanabilme</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Güvenlik ve uyumluluk güncellemeleri</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span>Performans ve sistem iyileştirmeleri</span>
+                            </li>
+                            <li>
+                                <i class="ph ph-check-circle"></i>
+                                <span><strong>CMS paketine özel yeni çıkacak ek tema paketlerine erişim</strong></span>
+                            </li>
+                        </ul>
+                    </article>
+
+                </div>
+
+                <div class="license-note" role="note">
+                    <i class="ph ph-info"></i>
+                    <div>
+                        <strong>Açık Not:</strong> Bu lisans yalnızca yazılım güncellemelerini kapsar; teknik destek
+                        hizmetini içermez ve yıllık hosting/domain yenilemesinden bağımsızdır.
+                    </div>
+                </div>
+            </section>
+
+            <!-- D) 10 Günde 3 Adımda Teslimat Süreci -->
+            <section id="teslimat-sureci" class="page-section section-anchor">
+                <div class="section-header">
+                    <h2 class="section-title">10 Günde <span class="text-gradient">3 Adımda Teslimat Süreci</span></h2>
+                    <p class="section-desc">
+                        Sipariş başlangıcından yayına alınma anına kadar net, planlı ve şeffaf çalışma takvimi.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Adım 1 -->
+                    <article class="service-card step-card">
+                        <div class="step-card-top">
+                            <div class="service-icon">
+                                <i class="ph ph-clipboard-text"></i>
+                            </div>
+                            <span class="step-number">Adım 01</span>
+                        </div>
+                        <h3>1–2. Gün</h3>
+                        <p>
+                            Bilgi &amp; mağaza görsellerinin alımı, %50 başlangıç ödemesi, alan adı ve hosting tescili.
+                        </p>
+                    </article>
+
+                    <!-- Adım 2 -->
+                    <article class="service-card step-card">
+                        <div class="step-card-top">
+                            <div class="service-icon">
+                                <i class="ph ph-layout"></i>
+                            </div>
+                            <span class="step-number">Adım 02</span>
+                        </div>
+                        <h3>4–6. Gün</h3>
+                        <p>
+                            Mağazanıza özel hazırlanan taslağın ön izlenmesi ve son düzenlemeler.
+                        </p>
+                    </article>
+
+                    <!-- Adım 3 -->
+                    <article class="service-card step-card">
+                        <div class="step-card-top">
+                            <div class="service-icon">
+                                <i class="ph ph-rocket-launch"></i>
+                            </div>
+                            <span class="step-number">Adım 03</span>
+                        </div>
+                        <h3>10. Gün</h3>
+                        <p>
+                            Sitenin yayına alınması, kalan %50 ödeme ve gerekli tüm panel bilgilerinin yazılı teslimi.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- E) Teslimat, Hosting/Domain ve Şeffaflık Koşulları -->
+            <section id="kosullar" class="page-section section-anchor">
+                <div class="legal-content transparency-box">
+                    <div class="transparency-header">
+                        <i class="ph ph-file-text"></i>
+                        <h2>Teslimat, Hosting/Domain ve Şeffaflık Koşulları</h2>
+                    </div>
+
+                    <ul class="transparency-list">
+                        <li class="transparency-item">
+                            <i class="ph ph-globe"></i>
+                            <p>
+                                <strong>1. Hosting ve Domain</strong>
+                                Hosting ve domain yıllık olarak alınmaktadır; isteğe bağlı olarak süre uzatılabilir.
+                                Fiyatları kur bazlıdır ve web tasarım hizmetinden bağımsızdır.
+                            </p>
+                        </li>
+                        <li class="transparency-item">
+                            <i class="ph ph-key"></i>
+                            <p>
+                                <strong>2. Yazılı Panel Teslimi</strong>
+                                Site tesliminde gerekli panellerin bilgileri yazılı olarak tarafınıza iletilecektir.
+                            </p>
+                        </li>
+                        <li class="transparency-item">
+                            <i class="ph ph-lifebuoy"></i>
+                            <p>
+                                <strong>3. Teknik Destek</strong>
+                                Teslimden sonra teknik destek ücrete dahil değildir.
+                            </p>
+                        </li>
+                        <li class="transparency-item">
+                            <i class="ph ph-prohibit"></i>
+                            <p>
+                                <strong>4. Kapsam Dışı Hizmetler</strong>
+                                Kredi kartlı online satış / Sanal POS (e-ticaret) kurulumu ve profesyonel fotoğraf
+                                çekimi paket kapsamı dışındadır.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- F) Alt İletişim (CTA) Bölümü -->
+            <section id="iletisim" class="page-section">
+                <div class="cta-box">
+                    <div class="cta-icon">
+                        <i class="ph ph-whatsapp-logo"></i>
+                    </div>
+                    <h2>
+                        Petshop İşletmeniz İçin <span class="text-gradient">Hemen Başlayalım</span>
+                    </h2>
+                    <p>
+                        Standart Vitrin veya Petshop CMS paketlerimiz hakkında detaylı bilgi almak ve mağazanıza özel
+                        süreci başlatmak için bize WhatsApp üzerinden ulaşabilirsiniz.
+                    </p>
+                    <a href="https://wa.me/905453551531?text=Merhaba%2C%20Petshop%20Web%20Paketleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                        target="_blank" rel="noopener noreferrer"
+                        class="btn-primary btn-icon">
+                        <i class="ph ph-whatsapp-logo"></i>
+                        WhatsApp ile İletişime Geçin
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="/" class="logo-wrapper" style="margin-bottom: 1rem;">
+                        <img src="assets/img/logo.png" alt="Alaz Development Logo" style="height: 32px">
+                        <span class="logo-text text-gradient">Alaz<span
+                                style="color: white; font-size: 1.2rem;">Development</span></span>
+                    </a>
+                    <p>Hayatınızı kolaylaştırırken eğlence katan, pratik ve yenilikçi mobil deneyimlerle her anınızı
+                        daha verimli kılın!</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="/#hizmetler">Mobil Uygulama</a></li>
+                        <li><a href="/#hizmetler">Web Uygulama</a></li>
+                        <li><a href="/#hizmetler">UI/UX Tasarım</a></li>
+                        <li><a href="petshop-paketleri">Petshop Paketleri</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Yasal</h4>
+                    <ul>
+                        <li><a href="gizlilik-sozlesmesi">Gizlilik Sözleşmesi</a></li>
+                        <li><a href="#">Kullanım Koşulları</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Alaz Development. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
