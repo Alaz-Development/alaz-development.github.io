@@ -1,122 +1,130 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dini Ajandam - Gizlilik Sözleşmesi | Alaz Development</title>
     <meta name="description" content="Dini Ajandam uygulaması gizlilik politikası.">
+    <meta name="theme-color" content="#EDEFF0">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
-
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <a href="/" class="logo-wrapper">
-                <img src="assets/img/logo.png" alt="Alaz Development Logo">
-                <span class="logo-text text-gradient">Alaz<span style="color: white">Development</span></span>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+
+    <header class="site-header" data-header>
+        <div class="wrap header-inner">
+            <a href="/" class="brand" aria-label="Alaz Development ana sayfa">
+                <img src="assets/img/logo.png" alt="" width="42" height="42">
+                <span class="brand-word">Alaz <span>Development</span></span>
             </a>
-            <nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+                <span class="sr">Menüyü aç</span>
+                <span class="menu-bars" aria-hidden="true"></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Ana menü">
                 <ul>
-                    <li><a href="/#hizmetler">Hizmetlerimiz</a></li>
-                    <li><a href="/">Projeler</a></li>
                     <li><a href="uygulamalar">Uygulamalar</a></li>
-                    <li><a href="gizlilik-sozlesmesi">Gizlilik Sözleşmesi</a></li>
+                    <li><a href="/#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="petshop-paketleri">Petshop paketleri</a></li>
+                    <li><a href="/#iletisim">İletişim</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Legal Content -->
-    <main class="legal-page">
-        <div class="container">
-            <div class="legal-content">
+    <main id="icerik">
+        <section class="page-intro">
+            <div class="wrap">
                 <h1>Dini Ajandam - Gizlilik Sözleşmesi</h1>
-                <div class="legal-meta">Son Güncelleme Tarihi: 10 Nisan 2026</div>
+                <p class="meta">Son Güncelleme Tarihi: 10 Nisan 2026</p>
+            </div>
+        </section>
 
+        <div class="wrap">
+            <article class="prose">
                 <p>Bu metin, Alaz Development tarafından geliştirilmiş olan "Dini Ajandam" mobil uygulamasını
-                    ("Uygulama")
-                    kullanımınıza dair bilgilerin toplanması, kullanımı ve korunması koşullarını belirler.
-                    Kullanıcılarımızın gizliliğini en
-                    yüksek standartta korumayı taahhüt ediyoruz.</p>
+                ("Uygulama")
+                kullanımınıza dair bilgilerin toplanması, kullanımı ve korunması koşullarını belirler.
+                Kullanıcılarımızın gizliliğini en
+                yüksek standartta korumayı taahhüt ediyoruz.</p>
 
                 <h2>1. Toplanan Veriler</h2>
                 <p>Dini Ajandam uygulamasını kullandığınızda, deneyiminizi iyileştirmek için aşağıdaki veriler
-                    toplanabilir:</p>
+                toplanabilir:</p>
                 <ul>
-                    <li>Uygulama içi kullanım istatistikleri ve hata raporları (Crash logları)</li>
-                    <li>Cihaz bilgileri (İşletim sistemi versiyonu, cihaz modeli)</li>
-                    <li>Eğer kullanıcı hesabı oluşturursanız, tarafınızca sağlanan temel hesap bilgileri</li>
+                <li>Uygulama içi kullanım istatistikleri ve hata raporları (Crash logları)</li>
+                <li>Cihaz bilgileri (İşletim sistemi versiyonu, cihaz modeli)</li>
+                <li>Eğer kullanıcı hesabı oluşturursanız, tarafınızca sağlanan temel hesap bilgileri</li>
                 </ul>
 
                 <h2>2. Verilerin Kullanım Amacı</h2>
                 <p>Topladığımız bilgiler aşağıdaki amaçlarla kullanılmaktadır:</p>
                 <ul>
-                    <li>Uygulamanın performansını ve stabilitesini iyileştirmek</li>
-                    <li>Olası teknik sorunları hızlıca tespit edip çözmek</li>
-                    <li>Kullanıcı deneyimini geliştirecek yeni özellikler planlamak</li>
+                <li>Uygulamanın performansını ve stabilitesini iyileştirmek</li>
+                <li>Olası teknik sorunları hızlıca tespit edip çözmek</li>
+                <li>Kullanıcı deneyimini geliştirecek yeni özellikler planlamak</li>
                 </ul>
 
                 <h2>3. Üçüncü Parti Hizmetler</h2>
                 <p>Dini Ajandam uygulamasında Google Analytics, Firebase gibi analiz ve çökme raporlama araçları
-                    kullanılabilir.
-                    Bu araçlar anonim veriler toplar. Kişisel verileriniz kesinlikle reklam amaçlı üçüncü şahıslarla
-                    satılmaz veya paylaşılmaz.</p>
+                kullanılabilir.
+                Bu araçlar anonim veriler toplar. Kişisel verileriniz kesinlikle reklam amaçlı üçüncü şahıslarla
+                satılmaz veya paylaşılmaz.</p>
 
                 <h2>4. Veri Güvenliği</h2>
                 <p>Sistemlerimizde saklanan veriler modern güvenlik standartlarına uygun olarak korunmaktadır.
-                    Veri aktarımları güvenli bağlantılar (HTTPS) üzerinden gerçekleştirilmektedir.</p>
+                Veri aktarımları güvenli bağlantılar (HTTPS) üzerinden gerçekleştirilmektedir.</p>
 
                 <h2>5. İletişim</h2>
                 <p>Gizlilik politikamız ile ilgili soru ve önerileriniz için dilediğiniz her zaman
-                    <strong>alazdevelopment@gmail.com</strong> üzerinden bizimle iletişime geçebilirsiniz.
+                <strong>alazdevelopment@gmail.com</strong> üzerinden bizimle iletişime geçebilirsiniz.
                 </p>
-            </div>
+            </article>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="/" class="logo-wrapper" style="margin-bottom: 1rem;">
-                        <img src="assets/img/logo.png" alt="Alaz Development Logo" style="height: 32px">
-                        <span class="logo-text text-gradient">Alaz<span
-                                style="color: white; font-size: 1.2rem;">Development</span></span>
-                    </a>
-                    <p>Hayatınızı kolaylaştırırken eğlence katan, pratik ve yenilikçi mobil deneyimlerle her anınızı
-                        daha verimli kılın!</p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Hizmetler</h4>
-                    <ul>
-                        <li><a href="/#hizmetler">Mobil Uygulama</a></li>
-                        <li><a href="/#hizmetler">Web Uygulama</a></li>
-                        <li><a href="/#hizmetler">UI/UX Tasarım</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Yasal</h4>
-                    <ul>
-                        <li><a href="gizlilik-sozlesmesi">Gizlilik Sözleşmesi</a></li>
-                        <li><a href="#">Kullanım Koşulları</a></li>
-                    </ul>
-                </div>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="brand brand-light">
+                    <img src="assets/img/logo.png" alt="" width="38" height="38">
+                    <span class="brand-word">Alaz <span>Development</span></span>
+                </a>
+                <p>Hayatınızı kolaylaştırırken eğlence katan, pratik mobil deneyimler.</p>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Alaz Development. Tüm Hakları Saklıdır.</p>
-            </div>
+            <nav class="footer-col" aria-label="Sayfalar">
+                <h3>Sayfalar</h3>
+                <ul>
+                    <li><a href="uygulamalar">Uygulamalar</a></li>
+                    <li><a href="petshop-paketleri">Petshop paketleri</a></li>
+                    <li><a href="/#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-label="Yasal">
+                <h3>Yasal</h3>
+                <ul>
+                    <li><a href="gizlilik-sozlesmesi">Gizlilik sözleşmesi</a></li>
+                    <li><a href="kullanim-kosullari">Kullanım koşulları</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>© 2026 Alaz Development. Tüm hakları saklıdır.</p>
         </div>
     </footer>
 
+    <script src="assets/js/main.js?v=2" defer></script>
 </body>
-
 </html>

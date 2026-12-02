@@ -1,152 +1,257 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alaz Development | Hayatınızı Kolaylaştıran Mobil Deneyimler</title>
-    <meta name="description"
-        content="Hayatınızı kolaylaştırırken eğlence katan, pratik ve yenilikçi mobil deneyimlerle her anınızı daha verimli kılın!">
+    <title>Alaz Development | Dini Ajandam, Ebced Hesaplayıcı ve Vinil Ustası</title>
+    <meta name="description" content="Alaz Development, Dini Ajandam, Ebced Hesaplayıcı &amp; Uyum ve Vinil Ustası uygulamalarını geliştiren bağımsız bir yazılım stüdyosudur.">
+    <meta name="theme-color" content="#EDEFF0">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
-    <!-- İkonlar (Phosphor Icons - Hafif ve modern) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
-
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <a href="/" class="logo-wrapper">
-                <img src="assets/img/logo.png" alt="Alaz Development Logo">
-                <span class="logo-text text-gradient">Alaz<span style="color: white">Development</span></span>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+
+    <header class="site-header" data-header>
+        <div class="wrap header-inner">
+            <a href="/" class="brand" aria-label="Alaz Development ana sayfa">
+                <img src="assets/img/logo.png" alt="" width="42" height="42">
+                <span class="brand-word">Alaz <span>Development</span></span>
             </a>
-            <nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+                <span class="sr">Menüyü aç</span>
+                <span class="menu-bars" aria-hidden="true"></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Ana menü">
                 <ul>
-                    <li><a href="#hizmetler">Hizmetlerimiz</a></li>
-                    <li><a href="#">Projeler</a></li>
-                    <li><a href="uygulamalar">Uygulamalar</a></li>
-                    <li><a href="petshop-paketleri">Petshop Paketleri</a></li>
-                    <li><a href="gizlilik-sozlesmesi">Gizlilik Sözleşmesi</a></li>
+                    <li><a href="#uygulamalar">Uygulamalar</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="petshop-paketleri">Petshop paketleri</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    Geleceğin <br>
-                    <span class="text-gradient">Mobil Deneyimi</span> <br>
-                    Burada Başlıyor
-                </h1>
+    <main id="icerik">
 
-                <!-- BURADA AMACIMIZ KISMI EKLENDİ -->
-                <div class="hero-mission">
-                    Hayatınızı kolaylaştırırken eğlence katan, pratik ve yenilikçi mobil deneyimlerle her anınızı daha
-                    verimli kılın!
-                </div>
-
-                <div class="hero-actions">
-                    <a href="#hizmetler" class="btn-primary">Keşfet</a>
-                    <a href="mailto:alazdevelopment@gmail.com" class="btn-secondary">Bizimle İletişime Geçin</a>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <!-- Şık logomuz burada havada asılı (float) animasyonlu duracak -->
-                <img src="assets/img/logo.png" alt="Alaz Concept Glow">
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="hizmetler" class="services">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Neler Yapıyoruz?</h2>
-                <p class="section-desc">Gelişmiş teknolojileri estetik tasarımlarla birleştirerek uçtan uca dijital
-                    çözümler üretiyoruz.</p>
-            </div>
-
-            <div class="services-grid">
-                <!-- Service 1 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="ph ph-device-mobile-camera"></i>
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-baslik">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <h1 id="hero-baslik" class="hero-title" data-reveal>Hayatı biraz kolaylaştıran uygulamalar.</h1>
+                    <p class="hero-lead" data-reveal>
+                        Alaz Development, kendi mobil uygulamalarını tasarlayıp geliştiren bağımsız bir yazılım stüdyosu.
+                        Günlük işleri pratikleştiren, içine biraz da eğlence katan ürünler yapıyoruz.
+                    </p>
+                    <div class="hero-actions" data-reveal>
+                        <a class="btn btn-ink" href="#uygulamalar">Uygulamalarımızı görün</a>
                     </div>
-                    <h3>Mobil Uygulama Geliştirme</h3>
-                    <p>iOS ve Android platformları için performanslı, kullanıcı dostu ve "market ready" (yayınlanmaya
-                        hazır) yenilikçi, eğlenceli uygulamalar geliştiriyoruz.</p>
                 </div>
 
-                <!-- Service 2 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="ph ph-laptop"></i>
+                <div class="hero-stage" data-stage>
+                    <div class="halo" aria-hidden="true"></div>
+                    <div class="sun">
+                        <canvas class="embers" aria-hidden="true" data-embers></canvas>
+                        <img class="sun-mark" src="assets/img/logo.png" alt="Alaz Development amblemi: alev ve aslan yelesinden oluşan, ortasında kod işareti bulunan logo" width="512" height="512">
                     </div>
-                    <h3>Web Uygulama Geliştirme</h3>
-                    <p>İşinizi her yerden yönetmenizi sağlayacak, modern arayüzlü, hızlı çalışan güvenilir web
-                        yazılımları, yönetim panelleri ve sistemler tasarlıyoruz.</p>
-                </div>
 
-                <!-- Service 3 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="ph ph-paint-brush-broad"></i>
-                    </div>
-                    <h3>UI & UX Tasarım</h3>
-                    <p>Kullanıcıların hayatını kolaylaştırırken aynı zamanda göze hitap eden, modern ve "premium"
-                        hissettiren kurumsal arayüz tasarımları oluşturuyoruz.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="/" class="logo-wrapper" style="margin-bottom: 1rem;">
-                        <img src="assets/img/logo.png" alt="Alaz Development Logo" style="height: 32px">
-                        <span class="logo-text text-gradient">Alaz<span
-                                style="color: white; font-size: 1.2rem;">Development</span></span>
-                    </a>
-                    <p>Hayatınızı kolaylaştırırken eğlence katan, pratik ve yenilikçi mobil deneyimlerle her anınızı
-                        daha verimli kılın!</p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Hizmetler</h4>
-                    <ul>
-                        <li><a href="#">Mobil Uygulama</a></li>
-                        <li><a href="#">Web Uygulama</a></li>
-                        <li><a href="#">UI/UX Tasarım</a></li>
-                        <li><a href="petshop-paketleri">Petshop Paketleri</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Yasal</h4>
-                    <ul>
-                        <li><a href="gizlilik-sozlesmesi">Gizlilik Sözleşmesi</a></li>
-                        <li><a href="#">Kullanım Koşulları</a></li>
+                    <ul class="orbit" aria-label="Uygulamalarımız">
+                        <li class="orbit-item" style="--a: 200deg; --n: 0">
+                            <a href="#dini-ajandam" class="orbit-link">
+                                <img src="assets/img/logo_dini_ajandam.png" alt="Dini Ajandam" width="84" height="84">
+                            </a>
+                        </li>
+                        <li class="orbit-item" style="--a: 300deg; --n: 1">
+                            <a href="#ebced" class="orbit-link">
+                                <img src="assets/img/logo_ebced_hesaplayici_uyum.png" alt="Ebced Hesaplayıcı &amp; Uyum" width="84" height="84">
+                            </a>
+                        </li>
+                        <li class="orbit-item" style="--a: 60deg; --n: 2">
+                            <a href="#vinil-ustasi" class="orbit-link">
+                                <img src="assets/img/logo_vinil_ustasi.png" alt="Vinil Ustası" width="84" height="84">
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
+        </section>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Alaz Development. Tüm Hakları Saklıdır.</p>
+        <!-- UYGULAMALAR -->
+        <section id="uygulamalar" class="apps" aria-labelledby="uygulamalar-baslik">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="uygulamalar-baslik">Uygulamalarımız</h2>
+                    <p>Hepsini kendimiz tasarlıyor, geliştiriyor ve güncel tutuyoruz.</p>
+                </div>
+
+                <article class="app app-lead" id="dini-ajandam">
+                    <div class="app-art">
+                        <img src="assets/img/logo_dini_ajandam.png" alt="" width="160" height="160" loading="lazy">
+                    </div>
+                    <div class="app-info">
+                        <h3>Dini Ajandam</h3>
+                        <p>İbadetlerinizi düzenli takip etmenizi sağlayan, motive eden ve pratik bir ajanda.</p>
+                        <p class="app-meta">Android ve iOS</p>
+                    </div>
+                    <div class="app-actions">
+                        <div class="stores">
+                            <a class="store" href="https://play.google.com/store/apps/details?id=com.alazdevelopment.diniajandam" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.2-8.5z" fill="currentColor" opacity=".55"/><path d="M4 3.5l12.3 6.6-3.1 1.9zM4 20.5l9.2-8.5 3.1 1.9z" fill="currentColor"/><path d="M16.3 10.1l3.4 1.9-3.4 1.9-3.1-1.9z" fill="currentColor" opacity=".8"/></svg>
+                                Google Play
+                            </a>
+                            <a class="store" href="https://apps.apple.com/us/app/dini-ajandam/id6769323705" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg>
+                                App Store
+                            </a>
+                        </div>
+                        <p class="legal"><a href="dini-ajandam-gizlilik">Gizlilik</a><a href="dini-ajandam-kosullar">Kullanım koşulları</a></p>
+                    </div>
+                </article>
+
+                <article class="app" id="ebced">
+                    <div class="app-art">
+                        <img src="assets/img/logo_ebced_hesaplayici_uyum.png" alt="" width="120" height="120" loading="lazy">
+                    </div>
+                    <div class="app-info">
+                        <h3>Ebced Hesaplayıcı &amp; Uyum</h3>
+                        <p>İsimlerin ebced değerini ve iki isim arasındaki uyumu hesaplar.</p>
+                        <p class="app-meta">Android</p>
+                    </div>
+                    <div class="app-actions">
+                        <div class="stores">
+                            <a class="store" href="https://play.google.com/store/apps/details?id=com.alazdevelopment.ebcedhesaplayici" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.2-8.5z" fill="currentColor" opacity=".55"/><path d="M4 3.5l12.3 6.6-3.1 1.9zM4 20.5l9.2-8.5 3.1 1.9z" fill="currentColor"/><path d="M16.3 10.1l3.4 1.9-3.4 1.9-3.1-1.9z" fill="currentColor" opacity=".8"/></svg>
+                                Google Play
+                            </a>
+                        </div>
+                        <p class="legal"><a href="ebced-hesaplayici-gizlilik">Gizlilik</a><a href="ebced-hesaplayici-kosullar">Kullanım koşulları</a></p>
+                    </div>
+                </article>
+
+                <article class="app" id="vinil-ustasi">
+                    <div class="app-art">
+                        <img src="assets/img/logo_vinil_ustasi.png" alt="" width="120" height="120" loading="lazy">
+                    </div>
+                    <div class="app-info">
+                        <h3>Vinil Ustası</h3>
+                        <p>Mobil oyun. Yakında Google Play'de.</p>
+                        <p class="app-meta">Android</p>
+                    </div>
+                    <div class="app-actions">
+                        <div class="stores">
+                            <span class="store store-soon">Yakında</span>
+                        </div>
+                        <p class="legal"><a href="vinil-ustasi-gizlilik">Gizlilik</a><a href="vinil-ustasi-kosullar">Kullanım koşulları</a></p>
+                    </div>
+                </article>
             </div>
+        </section>
+
+        <!-- HAKKIMIZDA -->
+        <section id="hakkimizda" class="about" aria-labelledby="hakkimizda-baslik">
+            <div class="wrap">
+                <div class="about-top">
+                    <p class="dictionary">
+                        <dfn>alaz</dfn> <span class="pos">isim</span><br>
+                        <span class="def">Alev, yalım.</span>
+                    </p>
+                    <h2 id="hakkimizda-baslik" class="about-title">Adımızı alevden aldık. Logomuzda alev ile aslan yelesi aynı çizgide buluşuyor.</h2>
+                </div>
+
+                <div class="about-body">
+                    <p class="about-lead">
+                        Bağımsız bir stüdyoyuz. Bir fikri ilk çizimden mağaza sayfasına kadar kendimiz taşıyoruz ve
+                        yayından sonra da güncellemeye devam ediyoruz.
+                    </p>
+
+                    <dl class="skills">
+                        <div>
+                            <dt>Mobil uygulama</dt>
+                            <dd>iOS ve Android için hızlı açılan, sade uygulamalar.</dd>
+                        </div>
+                        <div>
+                            <dt>Web uygulama</dt>
+                            <dd>Yönetim panelleri ve tarayıcıda çalışan araçlar.</dd>
+                        </div>
+                        <div>
+                            <dt>Arayüz tasarımı</dt>
+                            <dd>İlk denemede anlaşılan ekranlar ve tutarlı bir görsel dil.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- PETSHOP -->
+        <section class="petshop" aria-labelledby="petshop-baslik">
+            <div class="wrap petshop-inner">
+                <div>
+                    <h2 id="petshop-baslik">Petshop'lar için hazır web paketleri</h2>
+                    <p>Vitrin sitesi ya da yönetim panelli sistem; içeriği, kurulumu ve koşulları tek sayfada.</p>
+                </div>
+                <a class="btn btn-ink" href="petshop-paketleri">Paketleri inceleyin</a>
+            </div>
+        </section>
+
+        <!-- İLETİŞİM -->
+        <section id="iletisim" class="contact" aria-labelledby="iletisim-baslik">
+            <div class="wrap contact-inner">
+                <div>
+                    <h2 id="iletisim-baslik">Bize yazın</h2>
+                    <p>Uygulamalarımızla ilgili soru, öneri ya da hata bildirimi için e-posta gönderebilirsiniz.</p>
+                </div>
+                <div class="mail-box">
+                    <a class="mail" href="mailto:alazdevelopment@gmail.com">alazdevelopment@gmail.com</a>
+                    <button class="btn btn-line copy" type="button" data-copy="alazdevelopment@gmail.com">
+                        <span data-copy-label>Adresi kopyala</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="brand brand-light">
+                    <img src="assets/img/logo.png" alt="" width="38" height="38">
+                    <span class="brand-word">Alaz <span>Development</span></span>
+                </a>
+                <p>Hayatınızı kolaylaştırırken eğlence katan, pratik mobil deneyimler.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Sayfalar">
+                <h3>Sayfalar</h3>
+                <ul>
+                    <li><a href="uygulamalar">Uygulamalar</a></li>
+                    <li><a href="petshop-paketleri">Petshop paketleri</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-label="Yasal">
+                <h3>Yasal</h3>
+                <ul>
+                    <li><a href="gizlilik-sozlesmesi">Gizlilik sözleşmesi</a></li>
+                    <li><a href="kullanim-kosullari">Kullanım koşulları</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>© 2026 Alaz Development. Tüm hakları saklıdır.</p>
         </div>
     </footer>
 
+    <script src="assets/js/main.js?v=2" defer></script>
 </body>
-
 </html>
