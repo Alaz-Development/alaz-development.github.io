@@ -173,7 +173,7 @@ h1, h2, h3 {
 }
 .brand-word span { font-weight: 400; color: var(--soluk); }
 
-.site-nav ul { display: flex; gap: 2rem; }
+.site-nav ul { display: flex; gap: clamp(1.1rem, 2vw, 2rem); }
 
 .site-nav a {
     position: relative;
@@ -181,6 +181,7 @@ h1, h2, h3 {
     font-weight: 500;
     font-size: .98rem;
     padding-block: .4rem;
+    white-space: nowrap;
 }
 
 .site-nav a::after {
@@ -634,6 +635,61 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 
 .petshop p { color: #4A3300; max-width: 36rem; }
 
+.sector-head {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.sector-card {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    padding: clamp(1.5rem, 3vw, 2.15rem);
+    border-radius: 24px;
+    background: var(--kagit);
+    color: var(--murekkep);
+    border: 1px solid rgba(31, 42, 48, .12);
+}
+
+.sector-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.sector-tag {
+    display: inline-block;
+    padding: .28rem .75rem;
+    border-radius: 999px;
+    background: var(--yele-acik);
+    color: var(--murekkep);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.sector-card h3 {
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    line-height: 1.12;
+    font-weight: 700;
+    font-variation-settings: "wdth" 84;
+}
+
+.sector-card p {
+    color: var(--soluk);
+    max-width: none;
+}
+
+.sector-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
 /* ---------- İletişim ---------- */
 
 .contact { padding-block: var(--section); }
@@ -838,7 +894,27 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 }
 
 .page-intro .meta { font-size: .95rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .page-intro .hero-actions { margin-top: 2rem; }
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1.5rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    background: var(--kagit);
+    border: 1px solid var(--cizgi);
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--metal);
+}
 
 .prose {
     max-width: 46rem;
@@ -957,6 +1033,27 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 
 .package-featured .price-terms { color: #AEBBC0; }
 .price-terms span { display: inline-flex; align-items: center; gap: .4rem; }
+
+.package-desc {
+    color: var(--soluk);
+    font-size: 1.02rem;
+    line-height: 1.55;
+}
+
+.package-featured .package-desc { color: #C3CDD1; }
+
+.package-quote {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-family: var(--display);
+    font-size: 1.12rem;
+    font-weight: 650;
+    font-variation-settings: "wdth" 88;
+    color: var(--murekkep);
+}
+
+.package-featured .package-quote { color: var(--amber); }
 
 .package-lead { font-weight: 600; }
 
@@ -1183,9 +1280,121 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 .ps-cta p { color: #4A3300; max-width: 34rem; }
 .ps-cta .btn { gap: .55rem; }
 
+/* Klinik öne çıkanlar ve temalar */
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.highlight-card {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 24px;
+    background: var(--kagit);
+    border: 1px solid var(--cizgi);
+    display: grid;
+    gap: .75rem;
+    align-content: start;
+}
+
+.highlight-card h3 {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    font-weight: 650;
+    font-variation-settings: "wdth" 86;
+}
+
+.highlight-card h3 .ico { color: var(--alaz); }
+.highlight-card p { color: var(--soluk); }
+
+.theme-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.theme-group {
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 24px;
+    background: var(--kagit);
+    border: 1px solid var(--cizgi);
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+}
+
+.theme-group-diet { background: var(--yele-acik); border-color: transparent; }
+
+.theme-group h3 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    font-variation-settings: "wdth" 86;
+}
+
+.theme-group > p { color: var(--soluk); font-size: .96rem; }
+
+.theme-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.theme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    background: var(--zemin);
+    border: 1px solid var(--cizgi);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.theme-group-diet .theme-pill { background: var(--kagit); }
+
+.theme-dot {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    flex: none;
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.policy-card {
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 24px;
+    background: var(--kagit);
+    border: 1px solid var(--cizgi);
+    display: grid;
+    gap: .6rem;
+    align-content: start;
+}
+
+.policy-card h3 {
+    font-size: 1.2rem;
+    font-weight: 650;
+    font-variation-settings: "wdth" 86;
+}
+
+.policy-card p { color: var(--soluk); font-size: .96rem; }
+
 @media (max-width: 860px) {
+    .sector-grid,
     .packages,
     .licenses,
+    .highlights,
+    .theme-groups,
+    .policy-grid,
     .terms { grid-template-columns: 1fr; }
 
     .timeline { grid-template-columns: 1fr; gap: 0; }

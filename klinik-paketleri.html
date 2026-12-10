@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Web Paketleri | Alaz Development</title>
+    <meta name="description" content="Psikolog, psikolojik danışman, aile danışmanı, diyetisyen ve dil-konuşma terapistleri için anahtar teslim web sitesi, randevu takvimi ve danışan yönetimi paketleri. Temel ve Tam paket karşılaştırması.">
+    <meta name="theme-color" content="#EDEFF0">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+
+    <header class="site-header" data-header>
+        <div class="wrap header-inner">
+            <a href="/" class="brand" aria-label="Alaz Development ana sayfa">
+                <img src="assets/img/logo.png" alt="" width="42" height="42">
+                <span class="brand-word">Alaz <span>Development</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+                <span class="sr">Menüyü aç</span>
+                <span class="menu-bars" aria-hidden="true"></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+                <ul>
+                    <li><a href="uygulamalar">Uygulamalar</a></li>
+                    <li><a href="/#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="klinik-paketleri" aria-current="page">Klinik paketleri</a></li>
+                    <li><a href="petshop-paketleri">Petshop paketleri</a></li>
+                    <li><a href="/#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.3l2.6 2.6L16.2 9.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9l6 6M15 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19.5a6.5 6.5 0 0113 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.5" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 19a5.7 5.7 0 0111.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.8" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16.2 14.3a4.5 4.5 0 014.3 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3.2v5.4c0 4.6-3.2 7.8-7.5 9.4-4.3-1.6-7.5-4.8-7.5-9.4V6.2L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13.5" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7.5" r="1" fill="currentColor"/><circle cx="8" cy="16.5" r="1" fill="currentColor"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8 4.2-8 4.3-8-4.3L12 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 12.2l8 4.3 8-4.3M4 16l8 4.3 8-4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.3.1.5 0l.7-.8c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.3.6-.1.7-.8 1.5-1.6 1.6-.7.1-1.6 0-3.4-.9-2-1-3.3-3-3.5-3.4-.3-.4-.9-1.4-.9-2.5 0-.6.3-1.1.8-1.4z" fill="currentColor"/></symbol>
+    </svg>
+
+    <main id="icerik">
+
+        <section class="page-intro">
+            <div class="wrap">
+                <h1>Klinikler ve uzmanlar için web sitesi ve randevu sistemi</h1>
+                <p>Kendi siteniz, randevu takviminiz ve danışan paneliniz tek pakette. Aylık SaaS kirası olmadan, her kliniğe özel domain ve veritabanıyla anahtar teslim kurulum.</p>
+                <ul class="chips" aria-label="Desteklenen uzmanlık alanları">
+                    <li class="chip">Psikolog</li>
+                    <li class="chip">Klinik Psikolog</li>
+                    <li class="chip">Psikolojik Danışman</li>
+                    <li class="chip">Aile Danışmanı</li>
+                    <li class="chip">Diyetisyen</li>
+                    <li class="chip">Dil ve Konuşma Terapisti</li>
+                </ul>
+                <div class="hero-actions">
+                    <a class="btn btn-ink" href="#paketler">Paketleri inceleyin</a>
+                    <a class="btn btn-line" href="#karsilastirma">Temel ve Tam karşılaştırması</a>
+                    <a class="btn btn-line" href="#gizlilik">Gizlilik ve KVKK</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paketler -->
+        <section id="paketler" class="ps-section" aria-labelledby="paketler-baslik">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="paketler-baslik">İki paket: Temel ve Tam</h2>
+                    <p>Bireysel muayenehaneden çok uzmanlı kliniğe kadar ihtiyacınıza uygun kapsamı seçin; tek panelden yönetin.</p>
+                </div>
+
+                <div class="packages">
+                    <article class="package">
+                        <div class="package-top">
+                            <span class="package-no">Paket 1</span>
+                            <span class="package-tag">Bireysel uzmanlar için</span>
+                        </div>
+                        <h3>Temel Paket</h3>
+                        <div>
+                            <p class="package-desc">Bireysel çalışan uzmanlar için profesyonel web sitesi, dinamik randevu takvimi ve danışan yönetimi.</p>
+                            <p class="price-terms">
+                                <span><svg class="ico"><use href="#i-user"/></svg>En fazla 1 uzman</span>
+                                <span><svg class="ico"><use href="#i-server"/></svg>İlk yıl domain, hosting ve kurulum dahil</span>
+                            </p>
+                        </div>
+                        <ul class="checks">
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>10 hazır klinik ve diyetisyen teması:</strong> Panelden tek tıkla tema değiştirin, marka renklerinizi canlı olarak özelleştirin.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Dinamik randevu takvimi ve canlı saat seçici:</strong> Sürükle-bırak takvim, mola/müsaitlik yönetimi, siteden tıklanabilir online randevu talebi ve toplu randevu oluşturma.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan kartı ve Excel içe aktarma:</strong> Şifreli T.C. ve telefon saklama; mevcut danışan listenizi tek tıkla içeri aktarma.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Otomatik randevu hatırlatma SMS'i (NetGSM):</strong> Özelleştirilebilir SMS şablonlarıyla unutulan randevuların önüne geçin.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>KVKK aydınlatma, açık rıza ve dijital onay:</strong> Mesleğinize göre uyarlanabilen KVKK ve onam belgeleri.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>SEO uyumlu blog, hizmetler, SSS ve analitik:</strong> Google Analytics 4, Meta Pixel, Search Console ve JSON-LD desteği.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Türkçe yönetim paneli ve tek tıkla güncelleme:</strong> Mobil uyumlu modern panel, teknik bilgi gerektirmeyen kullanım.</span></li>
+                        </ul>
+                        <a class="btn btn-line" href="https://wa.me/905453551531?text=Merhaba%2C%20Klinik%20Temel%20Paketi%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                            <svg class="ico"><use href="#i-wa"/></svg>
+                            Temel Paket için bilgi alın
+                        </a>
+                    </article>
+
+                    <article class="package package-featured">
+                        <div class="package-top">
+                            <span class="package-no">Paket 2</span>
+                            <span class="package-tag">En kapsamlı paket</span>
+                        </div>
+                        <h3>Tam Paket</h3>
+                        <div>
+                            <p class="package-desc">Danışan portalı, uzmana özel şifreli seans notları, çoklu uzman yönetimi ve meslek modülleriyle eksiksiz klinik sistemi.</p>
+                            <p class="price-terms">
+                                <span><svg class="ico"><use href="#i-users"/></svg>Sınırsız uzman</span>
+                                <span><svg class="ico"><use href="#i-server"/></svg>İlk yıl domain, hosting, kurulum ve güncelleme dahil</span>
+                            </p>
+                        </div>
+                        <p class="package-lead">Temel Paket'teki tüm özelliklere ek olarak:</p>
+                        <ul class="checks">
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan Portalı (kendi hesabıyla giriş):</strong> Danışanlar e-posta ve şifreyle giriş yaparak randevularını takip eder, online randevu talep eder ve onam belgelerini dijital olarak imzalar.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Uzmana özel şifreli seans notları:</strong> Her uzmana özel anahtarla şifrelenir; <strong>yönetici dahil başka hiç kimse</strong> ve danışanlar okuyamaz.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Sınırsız uzman ve renkli çoklu takvim:</strong> Uzman bazlı renk paletiyle çoklu takvim ve sıkı rol ayrımı; her uzman yalnızca kendi danışanlarını, takvimini ve notlarını görür.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Diyetisyen modülleri (vücut ölçümü ve diyet listesi):</strong> Görsel insan figürlü ölçüm ekranı, 8 metrikli interaktif gelişim grafiği ve gün bazlı diyet programı takibi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan doküman / ödev paylaşımı ve Havale/EFT takibi:</strong> Portaldan dosya paylaşımı; isteğe bağlı açılıp kapatılabilen, özel 10 haneli açıklama kodlu IBAN sipariş yönetimi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>WhatsApp hatırlatma ve kampanya mesajları:</strong> WhatsApp randevu hatırlatması, doğum günü kutlamaları ve uzun süredir gelmeyen danışanlara bilgilendirme.</span></li>
+                        </ul>
+                        <a class="btn btn-fire" href="https://wa.me/905453551531?text=Merhaba%2C%20Klinik%20Tam%20Paketi%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                            <svg class="ico"><use href="#i-wa"/></svg>
+                            Tam Paket için bilgi alın
+                        </a>
+                    </article>
+                </div>
+
+                <div id="karsilastirma" class="compare">
+                    <h3>Temel ve Tam paket karşılaştırması</h3>
+                    <p>İki paketteki tüm ortak ve ek özellikler tek tabloda.</p>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Özellik</th>
+                                    <th scope="col">Temel Paket</th>
+                                    <th scope="col" class="col-cms">Tam Paket</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Uzman sayısı</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-user"/></svg>En fazla 1 uzman</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-users"/></svg>Sınırsız uzman (rol bazlı ayrım)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">10 hazır tema ve canlı renk düzenleme</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (5 genel + 5 diyetisyen)</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (5 genel + 5 diyetisyen)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Dinamik randevu takvimi ve canlı saat seçici</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (sürükle-bırak, mola/müsaitlik)</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (+ uzman bazlı renkli çoklu takvim)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danışan kartı, şifreli T.C./telefon ve Excel aktarma</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Otomatik SMS hatırlatma ve şablonlar (NetGSM)</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">KVKK metinleri, blog, hizmetler, SSS ve SEO/Analitik</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (GA4, Meta Pixel, JSON-LD)</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (GA4, Meta Pixel, JSON-LD)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danışan Portalı (e-posta + şifre, dijital onam)</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (randevu takibi, talep ve onam imzalama)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Uzmana özel şifreli seans notları</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (yönetici dahil başkası okuyamaz)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danışan doküman ve ödev paylaşımı</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (portaldan dosya paylaşımı ve takip)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Havale/EFT ve IBAN sipariş takibi</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (10 haneli özel açıklama kodu, aç/kapa)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">WhatsApp hatırlatma ve kampanya mesajları</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (doğum günü ve geri çağırma mesajları)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Diyetisyen modülleri (vücut ölçümü, grafik, diyet listesi)</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (diyetisyen mesleğinde aktif)</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">İlk yıl domain, hosting, SSL ve anahtar teslim kurulum</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gizlilik, KVKK ve Temalar -->
+        <section id="gizlilik" class="ps-section" aria-labelledby="gizlilik-baslik">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="gizlilik-baslik">Gizlilik odaklı mimari ve 10 hazır tema</h2>
+                    <p>Sağlık ve danışmanlık verilerinin hassasiyeti düşünülerek tasarlanmış tek kiracılı altyapı.</p>
+                </div>
+
+                <div class="highlights">
+                    <article class="highlight-card">
+                        <h3><svg class="ico"><use href="#i-server"/></svg>Tek kiracılı yapı, aylık SaaS kirası yok</h3>
+                        <p>Her kliniğin kendi alan adı, kendi sunucusu ve yalnızca kendine ait veritabanı vardır. Verileriniz başka kliniklerle aynı ortamda tutulmaz.</p>
+                    </article>
+
+                    <article class="highlight-card">
+                        <h3><svg class="ico"><use href="#i-lock"/></svg>Üçlü rol ayrımı ve şifreli seans notları</h3>
+                        <p>Yönetici sistem ayarlarını ve uzmanları yönetir ancak seans notlarını göremez. Her uzman yalnızca kendine bağlı danışanları ve kendi notlarını görür; danışanlar notlara erişemez.</p>
+                    </article>
+
+                    <article class="highlight-card">
+                        <h3><svg class="ico"><use href="#i-shield"/></svg>Hassas veri koruması ve KVKK</h3>
+                        <p>T.C. kimlik ve telefon numaraları veritabanında şifreli saklanır. Tam Paket'teki seans notları her uzmana özel anahtarla şifrelenir; portal girişi e-posta ve şifreyle yapılır.</p>
+                    </article>
+
+                    <article class="highlight-card">
+                        <h3><svg class="ico"><use href="#i-layers"/></svg>Mesleğe göre uyarlanan dil ve modüller</h3>
+                        <p>Psikolog, klinik psikolog, psikolojik danışman, aile danışmanı, diyetisyen ve dil-konuşma terapisti seçenekleriyle unvanlar, seans/görüşme etiketleri ve meslek modülleri otomatik uyarlanır.</p>
+                    </article>
+                </div>
+
+                <div class="theme-groups">
+                    <article class="theme-group">
+                        <h3>5 genel klinik teması</h3>
+                        <p>Psikoloji, danışmanlık ve terapi merkezleri için farklı karakterlerde 5 hazır tasarım; marka renkleri panelden canlı değiştirilir.</p>
+                        <ul class="theme-pills">
+                            <li class="theme-pill"><span class="theme-dot" style="background:#4F6F52"></span>Huzur — Sakin</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#1F3A5F"></span>Denge — Kurumsal</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#6D5A8C"></span>Nefes — Samimi</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#1E1E1E"></span>Yalın — Minimal</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#2E7D32"></span>Bahar — Enerjik</li>
+                        </ul>
+                    </article>
+
+                    <article class="theme-group theme-group-diet">
+                        <h3>5 diyetisyen teması</h3>
+                        <p>Beslenme ve diyet uzmanlarına özel tasarlanmış, organik ve klinik atmosferli 5 hazır tasarım.</p>
+                        <ul class="theme-pills">
+                            <li class="theme-pill"><span class="theme-dot" style="background:#2D5A27"></span>Avokado — Taze &amp; Organik</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#C2410C"></span>Narenciye — Dinamik &amp; Fit</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#1E5670"></span>Akdeniz — Akdeniz Mutfağı</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#4A553B"></span>Zeytin — Bütüncül &amp; Şık</li>
+                            <li class="theme-pill"><span class="theme-dot" style="background:#0F766E"></span>Detoks — Klinik &amp; Ferah</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Güncelleme ve lisans politikası -->
+        <section id="lisans" class="ps-section" aria-labelledby="lisans-baslik">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="lisans-baslik">Yazılım güncelleme ve lisans politikası</h2>
+                    <p>Siteniz ve yönetim paneliniz size aittir; yenileme zorunluluğu olmadan şeffaf güncelleme modeli.</p>
+                </div>
+
+                <div class="policy-grid">
+                    <article class="policy-card">
+                        <h3>İlk yıl güncellemeler dahil</h3>
+                        <p>Kurulumla birlikte 1 yıl boyunca tüm yeni özellik, güvenlik ve tema güncellemelerini panel içinden tek tıkla yükleyebilirsiniz.</p>
+                    </article>
+                    <article class="policy-card">
+                        <h3>Sonraki yıllarda isteğe bağlı</h3>
+                        <p>1. yılın sonunda yazılım güncelleme lisansını yenilemek tamamen sizin tercihinize bağlıdır.</p>
+                    </article>
+                    <article class="policy-card">
+                        <h3>Siteniz asla kilitlenmez</h3>
+                        <p>Güncelleme lisansı yenilenmese bile web siteniz, randevu takviminiz ve paneliniz mevcut haliyle kesintisiz çalışmaya devam eder; yalnızca yeni sürüm güncellemeleri durur.</p>
+                    </article>
+                </div>
+
+                <p class="note" role="note">
+                    <svg class="ico"><use href="#i-info"/></svg>
+                    <span>Güncelleme lisansı yalnızca yeni yazılım sürümlerini ve iyileştirmeleri kapsar; teknik destek hizmetinden ve yıllık domain/hosting yenilemesinden bağımsızdır. Temel Paket'ten Tam Paket'e sonradan kolayca geçiş yapılabilir.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Koşullar -->
+        <section id="kosullar" class="ps-section" aria-labelledby="kosullar-baslik">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="kosullar-baslik">Kurulum ve şeffaflık koşulları</h2>
+                </div>
+
+                <div class="terms">
+                    <div>
+                        <h3>Hosting ve domain</h3>
+                        <p>İlk yıl domain, hosting ve SSL kurulumla birlikte sağlanır. Sonraki yıllarda isteğe bağlı olarak yıllık yenilenebilir; yenileme ücretleri kur bazlıdır ve yazılım hizmetinden bağımsızdır.</p>
+                    </div>
+                    <div>
+                        <h3>SMS ve e-posta hesapları</h3>
+                        <p>Otomatik SMS hatırlatmaları kliniğinizin kendi NetGSM hesabı, e-posta bildirimleri ise panelden tanımlanan kendi SMTP ayarlarınız üzerinden çalışır.</p>
+                    </div>
+                    <div>
+                        <h3>KVKK hukuki onayı</h3>
+                        <p>KVKK aydınlatma ve açık rıza metinleri kurulumda taslak olarak hazırlanır; hukuk danışmanınızın onayı sonrasında yönetim panelinden tek tıkla yayına alınır.</p>
+                    </div>
+                    <div>
+                        <h3>Kapsam dışı hizmetler</h3>
+                        <p>Kredi kartlı sanal POS entegrasyonu ve profesyonel fotoğraf çekimi paket kapsamı dışındadır. Tam Paket'te isteğe bağlı açılabilen Havale/EFT &amp; IBAN sipariş takibi yer alır.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WhatsApp -->
+        <section id="iletisim" class="ps-cta" aria-labelledby="kl-iletisim-baslik">
+            <div class="wrap ps-cta-inner">
+                <div>
+                    <h2 id="kl-iletisim-baslik">Kliniğiniz için demo ve teklif alın</h2>
+                    <p>Temel veya Tam paket hakkında detaylı bilgi almak, canlı temaları incelemek ve kliniğinize özel teklif istemek için WhatsApp'tan yazabilirsiniz.</p>
+                </div>
+                <a class="btn btn-ink" href="https://wa.me/905453551531?text=Merhaba%2C%20Klinik%20Paketleri%20(Temel%20%2F%20Tam)%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                    <svg class="ico"><use href="#i-wa"/></svg>
+                    WhatsApp'tan yazın
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="brand brand-light">
+                    <img src="assets/img/logo.png" alt="" width="38" height="38">
+                    <span class="brand-word">Alaz <span>Development</span></span>
+                </a>
+                <p>Hayatınızı kolaylaştırırken eğlence katan, pratik mobil deneyimler.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Sayfalar">
+                <h3>Sayfalar</h3>
+                <ul>
+                    <li><a href="uygulamalar">Uygulamalar</a></li>
+                    <li><a href="klinik-paketleri">Klinik paketleri</a></li>
+                    <li><a href="petshop-paketleri">Petshop paketleri</a></li>
+                    <li><a href="/#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-col" aria-label="Yasal">
+                <h3>Yasal</h3>
+                <ul>
+                    <li><a href="gizlilik-sozlesmesi">Gizlilik sözleşmesi</a></li>
+                    <li><a href="kullanim-kosullari">Kullanım koşulları</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>© 2026 Alaz Development. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=3" defer></script>
+</body>
+</html>
