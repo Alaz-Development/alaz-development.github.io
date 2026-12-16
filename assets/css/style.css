@@ -948,7 +948,130 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 .apps-page { border-top: 0; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
 
 /* =========================================================
-   Petshop paketleri
+   Lansman indirim bandı (sayfa en üstü)
+   ========================================================= */
+
+.promo-banner {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(55% 200% at 12% 50%, rgba(255, 107, 0, .34), transparent 62%),
+        radial-gradient(50% 200% at 88% 50%, rgba(255, 180, 0, .25), transparent 62%),
+        linear-gradient(95deg, #172025 0%, #26343A 52%, #2F2117 100%);
+    color: #F4F6F6;
+    border-bottom: 1.5px solid rgba(255, 180, 0, .4);
+    z-index: 60;
+}
+
+.promo-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .07) 48%, transparent 70%);
+    transform: translateX(-100%);
+    animation: promo-sheen 6.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.promo-banner-inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 1rem;
+    padding-block: .72rem;
+    text-align: center;
+    font-size: .95rem;
+    line-height: 1.35;
+}
+
+.promo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .24rem .75rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--amber), var(--alaz));
+    color: var(--koz);
+    font-family: var(--display);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 16px -4px rgba(255, 107, 0, .65);
+}
+
+.promo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--koz);
+    animation: promo-pulse 1.8s ease-in-out infinite;
+}
+
+.promo-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem .55rem;
+}
+
+.promo-text strong {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.01em;
+}
+
+.promo-quota {
+    display: inline-flex;
+    align-items: center;
+    padding: .14rem .62rem;
+    border-radius: 999px;
+    background: rgba(255, 180, 0, .14);
+    border: 1px solid rgba(255, 180, 0, .44);
+    color: var(--amber);
+    font-size: .84rem;
+    font-weight: 600;
+}
+
+.promo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .26);
+    color: #fff;
+    font-size: .86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--ease-out);
+}
+
+.promo-cta:hover {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--koz);
+    transform: translateY(-1px);
+}
+
+@keyframes promo-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: .5; }
+}
+
+@keyframes promo-sheen {
+    0%, 60% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* =========================================================
+   Petshop & Klinik paketleri
    ========================================================= */
 
 .ico { width: 1.15em; height: 1.15em; flex: none; }
@@ -963,6 +1086,25 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
     align-items: stretch;
 }
 
+.packages-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.packages-3 .package {
+    padding: clamp(1.45rem, 2.4vw, 2rem);
+    gap: 1.25rem;
+}
+
+.packages-3 .package h3 {
+    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+}
+
+.packages-3 .checks {
+    gap: .7rem;
+    font-size: .95rem;
+}
+
 .package {
     display: flex;
     flex-direction: column;
@@ -971,6 +1113,17 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
     border-radius: 28px;
     background: var(--kagit);
     border: 1px solid var(--cizgi);
+}
+
+.package-pro {
+    background: linear-gradient(180deg, rgba(232, 223, 203, .52) 0%, var(--kagit) 36%);
+    border-color: rgba(201, 180, 138, .7);
+}
+
+.package-pro .package-tag {
+    background: var(--yele-acik);
+    color: var(--murekkep);
+    font-weight: 600;
 }
 
 .package-featured {
@@ -1105,9 +1258,9 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 
 .compare th,
 .compare td {
-    padding: 1rem 1.25rem;
+    padding: .9rem 1.15rem;
     text-align: left;
-    vertical-align: top;
+    vertical-align: middle;
     border-bottom: 1px solid var(--cizgi);
 }
 
@@ -1121,15 +1274,57 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
     background: var(--zemin-2);
 }
 
+.compare .col-pro { background: rgba(237, 239, 240, .55); }
+.compare thead .col-pro { background: #E7EAEC; }
 .compare .col-cms { background: rgba(232, 223, 203, .55); }
 .compare thead .col-cms { background: var(--yele-acik); }
 .compare tbody th { font-weight: 600; }
 
+.compare-3 table { min-width: 760px; }
+
+.compare tr.compare-group th {
+    background: var(--zemin);
+    color: var(--metal);
+    font-family: var(--display);
+    font-size: .84rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding-block: .65rem;
+}
+
+.diet-tag {
+    display: inline-block;
+    margin-left: .25rem;
+    font-size: .82rem;
+    color: var(--soluk);
+    font-weight: 500;
+}
+
 .yes,
-.no { display: inline-flex; align-items: center; gap: .45rem; }
-.yes .ico { color: #2F7D4F; }
-.no { color: var(--soluk); }
-.no .ico { color: #A3AAAE; }
+.no {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .28rem .7rem;
+    border-radius: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.yes {
+    color: #0D6E37;
+    background: #E5F8EC;
+    border: 1px solid rgba(22, 163, 74, .34);
+}
+.yes .ico { color: #16A34A; width: 1.2em; height: 1.2em; }
+
+.no {
+    color: #B91C1C;
+    background: #FEECEC;
+    border: 1px solid rgba(220, 38, 38, .32);
+}
+.no .ico { color: #DC2626; width: 1.2em; height: 1.2em; }
 
 .compare .price-row td {
     font-family: var(--display);
@@ -1387,6 +1582,10 @@ a.store:hover { background: var(--alaz); color: var(--koz); }
 }
 
 .policy-card p { color: var(--soluk); font-size: .96rem; }
+
+@media (max-width: 1060px) {
+    .packages-3 { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 860px) {
     .sector-grid,

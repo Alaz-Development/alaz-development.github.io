@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Klinik Web Paketleri | Alaz Development</title>
-    <meta name="description" content="Psikolog, psikolojik danışman, aile danışmanı, diyetisyen ve dil-konuşma terapistleri için anahtar teslim web sitesi, randevu takvimi ve danışan yönetimi paketleri. Temel ve Tam paket karşılaştırması.">
+    <meta name="description" content="Psikolog, psikolojik danışman, aile danışmanı, diyetisyen ve dil-konuşma terapistleri için anahtar teslim web sitesi, randevu takvimi ve danışan yönetimi paketleri. Başlangıç, Profesyonel ve Premium paket karşılaştırması.">
     <meta name="theme-color" content="#EDEFF0">
     <link rel="icon" type="image/png" href="assets/img/logo.png">
 
@@ -12,12 +12,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <link rel="stylesheet" href="assets/css/style.css?v=6">
     <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
     <a class="skip" href="#icerik">İçeriğe geç</a>
+
+    <div class="promo-banner" role="region" aria-label="Lansman indirim kampanyası">
+        <div class="wrap promo-banner-inner">
+            <span class="promo-badge"><span class="promo-dot" aria-hidden="true"></span>%25 İndirim</span>
+            <p class="promo-text">
+                <strong>Lansmana Özel %25 İndirim</strong>
+                <span class="promo-quota">(Sınırlı Kontenjan)</span>
+            </p>
+            <a class="promo-cta" href="https://wa.me/905453551531?text=Merhaba%2C%20Lansmana%20%C3%96zel%20%2525%20%C4%B0ndirimli%20Klinik%20Paketleri%20hakk%C4%B1nda%20bilgi%20ve%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                Teklif alın →
+            </a>
+        </div>
+    </div>
 
     <header class="site-header" data-header>
         <div class="wrap header-inner">
@@ -72,7 +85,7 @@
                 </ul>
                 <div class="hero-actions">
                     <a class="btn btn-ink" href="#paketler">Paketleri inceleyin</a>
-                    <a class="btn btn-line" href="#karsilastirma">Temel ve Tam karşılaştırması</a>
+                    <a class="btn btn-line" href="#karsilastirma">Paket karşılaştırması</a>
                     <a class="btn btn-line" href="#gizlilik">Gizlilik ve KVKK</a>
                 </div>
             </div>
@@ -82,144 +95,288 @@
         <section id="paketler" class="ps-section" aria-labelledby="paketler-baslik">
             <div class="wrap">
                 <div class="section-head">
-                    <h2 id="paketler-baslik">İki paket: Temel ve Tam</h2>
-                    <p>Bireysel muayenehaneden çok uzmanlı kliniğe kadar ihtiyacınıza uygun kapsamı seçin; tek panelden yönetin.</p>
+                    <h2 id="paketler-baslik">Üç paket: Başlangıç, Profesyonel ve Premium</h2>
+                    <p>Bireysel çalışan tek uzmandan çok uzmanlı kliniklere kadar ihtiyacınıza uygun kapsamı seçin; tek panelden kolayca yönetin.</p>
                 </div>
 
-                <div class="packages">
+                <div class="packages packages-3">
+                    <!-- Başlangıç Paketi -->
                     <article class="package">
                         <div class="package-top">
                             <span class="package-no">Paket 1</span>
                             <span class="package-tag">Bireysel uzmanlar için</span>
                         </div>
-                        <h3>Temel Paket</h3>
+                        <h3>Başlangıç Paketi</h3>
                         <div>
-                            <p class="package-desc">Bireysel çalışan uzmanlar için profesyonel web sitesi, dinamik randevu takvimi ve danışan yönetimi.</p>
+                            <p class="package-desc">Bireysel çalışan tek uzman için profesyonel tanıtım sitesi, randevu takvimi, danışan yönetimi ve KVKK dijital onam.</p>
                             <p class="price-terms">
                                 <span><svg class="ico"><use href="#i-user"/></svg>En fazla 1 uzman</span>
                                 <span><svg class="ico"><use href="#i-server"/></svg>İlk yıl domain, hosting ve kurulum dahil</span>
                             </p>
                         </div>
                         <ul class="checks">
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>10 hazır klinik ve diyetisyen teması:</strong> Panelden tek tıkla tema değiştirin, marka renklerinizi canlı olarak özelleştirin.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Dinamik randevu takvimi ve canlı saat seçici:</strong> Sürükle-bırak takvim, mola/müsaitlik yönetimi, siteden tıklanabilir online randevu talebi ve toplu randevu oluşturma.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan kartı ve Excel içe aktarma:</strong> Şifreli T.C. ve telefon saklama; mevcut danışan listenizi tek tıkla içeri aktarma.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Otomatik randevu hatırlatma SMS'i (NetGSM):</strong> Özelleştirilebilir SMS şablonlarıyla unutulan randevuların önüne geçin.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>KVKK aydınlatma, açık rıza ve dijital onay:</strong> Mesleğinize göre uyarlanabilen KVKK ve onam belgeleri.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>SEO uyumlu blog, hizmetler, SSS ve analitik:</strong> Google Analytics 4, Meta Pixel, Search Console ve JSON-LD desteği.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Türkçe yönetim paneli ve tek tıkla güncelleme:</strong> Mobil uyumlu modern panel, teknik bilgi gerektirmeyen kullanım.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>10 hazır klinik ve diyetisyen teması:</strong> Canlı önizlemeyle tema seçin; renk paleti, logo, iletişim bilgileri ve sayfa bölümlerini panelden kolayca düzenleyin.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Kurumsal site, blog ve SEO:</strong> Hizmetler (tek tık randevu bağlantılı), Hakkımızda, Ekip, SSS, özel sayfalar, iletişim formu gelen kutusu, görselli blog, Google Analytics 4, Meta Pixel ve mobil hızlı iletişim çubuğu.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Dinamik randevu takvimi:</strong> Sürükle-bırak ve süre ayarlı takvim, çalışma saatleri ve mola yönetimi, siteden tıklanabilir boş saat seçimi, tek tıkla randevuya dönüştürme ve tekrarlayan toplu randevu oluşturma.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan kartı ve Excel içe aktarma:</strong> Sekmeli profil, randevu geçmişi, şifreli T.C. kimlik ve telefon saklama; örnek şablonla mevcut listenizi Excel'den toplu içeri aktarma.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Bireysel ve otomatik SMS hizmeti:</strong> Randevu oluşturma/iptal bildirimleri, randevu öncesi otomatik hatırlatma SMS'i, özelleştirilebilir şablonlar, İYS filtresi ve panelden tekil SMS gönderimi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>KVKK ve kâğıtsız dijital onam:</strong> Taslak/yayın kontrollü KVKK ve açık rıza metinleri; merkezde doğrudan veya 72 saatlik güvenli link ile uzaktan dijital imza ve imza arşivi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Bağımsız kurulum ve tek tıkla güncelleme:</strong> Kliniğinize özel sunucu ve veritabanı, yönetici/uzman rol ayrımı ve panelden tek tıkla sistem güncelleme.</span></li>
                         </ul>
-                        <a class="btn btn-line" href="https://wa.me/905453551531?text=Merhaba%2C%20Klinik%20Temel%20Paketi%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                        <a class="btn btn-line" href="https://wa.me/905453551531?text=Merhaba%2C%20Lansmana%20%C3%96zel%20%2525%20%C4%B0ndirimli%20Klinik%20Ba%C5%9Flang%C4%B1%C3%A7%20Paketi%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
                             <svg class="ico"><use href="#i-wa"/></svg>
-                            Temel Paket için bilgi alın
+                            Başlangıç Paketi için bilgi alın
                         </a>
                     </article>
 
-                    <article class="package package-featured">
+                    <!-- Profesyonel Paket -->
+                    <article class="package package-pro">
                         <div class="package-top">
                             <span class="package-no">Paket 2</span>
+                            <span class="package-tag">Büyüyen ofisler için</span>
+                        </div>
+                        <h3>Profesyonel Paket</h3>
+                        <div>
+                            <p class="package-desc">2 uzmanlı klinikler ve danışanlarına özel portal, şifreli seans notları ve toplu SMS sunmak isteyen ofisler için.</p>
+                            <p class="price-terms">
+                                <span><svg class="ico"><use href="#i-users"/></svg>En fazla 2 uzman</span>
+                                <span><svg class="ico"><use href="#i-server"/></svg>İlk yıl domain, hosting ve kurulum dahil</span>
+                            </p>
+                        </div>
+                        <p class="package-lead">Başlangıç Paketi'ndeki tüm özelliklere ek olarak:</p>
+                        <ul class="checks">
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>2 uzman kapasitesi ve ortak danışan takibi:</strong> En fazla 2 aktif uzman, bir danışanı birden fazla uzmana bağlama ve her uzmanın yalnızca kendi danışanlarını görmesini sağlayan tam veri gizliliği.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Renkli çoklu takvim:</strong> Takvimde uzman bazlı renk paleti ve tıklanabilir uzman renk filtresi ile iki uzmanın programını tek bakışta takip edin.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan Portalı:</strong> Danışanlar e-posta ve şifreyle giriş yaparak yaklaşan ve geçmiş randevularını görür, yeni randevu talep eder, KVKK/onam belgelerini dijital imzalar ve profilini günceller.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Kolay kayıt ve tek tıkla şifre linki:</strong> Danışanların kendi kendine kayıt oluşturabilmesi, 60 dakikalık tek kullanımlık şifre linki ve panelden tek tıkla şifre belirleme linki gönderimi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Uzmana özel şifreli seans notları:</strong> Her uzmana özel şifrelemeyle tam gizlilik; <strong>yönetici dahil başka hiç kimse</strong> ve danışanlar okuyamaz. Danışan kartından ve randevu kartından doğrudan not yönetimi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Toplu SMS gönderimi:</strong> Seçili veya filtrelenmiş danışan gruplarına tek seferde toplu bilgilendirme ve duyuru SMS'i gönderimi.</span></li>
+                        </ul>
+                        <a class="btn btn-ink" href="https://wa.me/905453551531?text=Merhaba%2C%20Lansmana%20%C3%96zel%20%2525%20%C4%B0ndirimli%20Klinik%20Profesyonel%20Paket%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                            <svg class="ico"><use href="#i-wa"/></svg>
+                            Profesyonel Paket için bilgi alın
+                        </a>
+                    </article>
+
+                    <!-- Premium Paket -->
+                    <article class="package package-featured">
+                        <div class="package-top">
+                            <span class="package-no">Paket 3</span>
                             <span class="package-tag">En kapsamlı paket</span>
                         </div>
-                        <h3>Tam Paket</h3>
+                        <h3>Premium Paket</h3>
                         <div>
-                            <p class="package-desc">Danışan portalı, uzmana özel şifreli seans notları, çoklu uzman yönetimi ve meslek modülleriyle eksiksiz klinik sistemi.</p>
+                            <p class="package-desc">Çok uzmanlı klinikler, diyetisyenler ve WhatsApp, otomatik kampanya, ödev ve Havale/EFT takibiyle tam otomasyon isteyenler için.</p>
                             <p class="price-terms">
                                 <span><svg class="ico"><use href="#i-users"/></svg>Sınırsız uzman</span>
                                 <span><svg class="ico"><use href="#i-server"/></svg>İlk yıl domain, hosting, kurulum ve güncelleme dahil</span>
                             </p>
                         </div>
-                        <p class="package-lead">Temel Paket'teki tüm özelliklere ek olarak:</p>
+                        <p class="package-lead">Profesyonel Paket'teki tüm özelliklere ek olarak:</p>
                         <ul class="checks">
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan Portalı (kendi hesabıyla giriş):</strong> Danışanlar e-posta ve şifreyle giriş yaparak randevularını takip eder, online randevu talep eder ve onam belgelerini dijital olarak imzalar.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Uzmana özel şifreli seans notları:</strong> Her uzmana özel anahtarla şifrelenir; <strong>yönetici dahil başka hiç kimse</strong> ve danışanlar okuyamaz.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Sınırsız uzman ve renkli çoklu takvim:</strong> Uzman bazlı renk paletiyle çoklu takvim ve sıkı rol ayrımı; her uzman yalnızca kendi danışanlarını, takvimini ve notlarını görür.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Diyetisyen modülleri (vücut ölçümü ve diyet listesi):</strong> Görsel insan figürlü ölçüm ekranı, 8 metrikli interaktif gelişim grafiği ve gün bazlı diyet programı takibi.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan doküman / ödev paylaşımı ve Havale/EFT takibi:</strong> Portaldan dosya paylaşımı; isteğe bağlı açılıp kapatılabilen, özel 10 haneli açıklama kodlu IBAN sipariş yönetimi.</span></li>
-                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>WhatsApp hatırlatma ve kampanya mesajları:</strong> WhatsApp randevu hatırlatması, doğum günü kutlamaları ve uzun süredir gelmeyen danışanlara bilgilendirme.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Sınırsız uzman desteği:</strong> Büyüyen ekibiniz için uzman sayısı sınırı olmadan çoklu uzman, renkli takvim ve sıkı rol gizliliği yönetimi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>WhatsApp tek tık hatırlatma ve mesaj:</strong> Takvim, randevu ve danışan ekranlarından tek tıkla WhatsApp randevu hatırlatması ve danışan mesajı gönderimi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Otomatik doğum günü ve geri kazanım kampanyaları:</strong> Danışanların doğum günlerinde otomatik kutlama mesajları ve uzun süredir gelmeyen danışanlar için geri kazanım kampanyaları.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Danışan doküman ve ödev paylaşımı:</strong> Danışanlara dosya, PDF, form ve ödev gönderimi; danışan portalı üzerinden görüntüleme ve tamamlama takibi.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Havale/EFT &amp; IBAN seans siparişi takibi:</strong> İsteğe bağlı açılıp kapatılabilen sipariş sistemi; her siparişe özel 10 haneli benzersiz açıklama kodu, ödeme onayı ve otomatik randevu bağlantısı.</span></li>
+                            <li><svg class="ico"><use href="#i-check"/></svg><span><strong>Diyetisyenlere özel modüller:</strong> Görsel insan figürlü vücut ölçüm ekranı, 8 metrikli interaktif gelişim grafiği (kilo, yağ, kas, bel, kalça vb.) ve gün bazlı renkli, şablonlu diyet listesi takibi.</span></li>
                         </ul>
-                        <a class="btn btn-fire" href="https://wa.me/905453551531?text=Merhaba%2C%20Klinik%20Tam%20Paketi%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                        <a class="btn btn-fire" href="https://wa.me/905453551531?text=Merhaba%2C%20Lansmana%20%C3%96zel%20%2525%20%C4%B0ndirimli%20Klinik%20Premium%20Paket%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
                             <svg class="ico"><use href="#i-wa"/></svg>
-                            Tam Paket için bilgi alın
+                            Premium Paket için bilgi alın
                         </a>
                     </article>
                 </div>
 
-                <div id="karsilastirma" class="compare">
-                    <h3>Temel ve Tam paket karşılaştırması</h3>
-                    <p>İki paketteki tüm ortak ve ek özellikler tek tabloda.</p>
+                <div id="karsilastirma" class="compare compare-3">
+                    <h3>Detaylı paket karşılaştırması</h3>
+                    <p>Başlangıç, Profesyonel ve Premium paketlerdeki tüm ortak ve ek özellikler tek tabloda.</p>
                     <div class="table-scroll">
                         <table>
                             <thead>
                                 <tr>
                                     <th scope="col">Özellik</th>
-                                    <th scope="col">Temel Paket</th>
-                                    <th scope="col" class="col-cms">Tam Paket</th>
+                                    <th scope="col">Başlangıç</th>
+                                    <th scope="col" class="col-pro">Profesyonel</th>
+                                    <th scope="col" class="col-cms">Premium</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">Kapasite &amp; Altyapı</th>
+                                </tr>
                                 <tr>
-                                    <th scope="row">Uzman sayısı</th>
+                                    <th scope="row">Aktif uzman sayısı</th>
                                     <td><span class="yes"><svg class="ico"><use href="#i-user"/></svg>En fazla 1 uzman</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-users"/></svg>Sınırsız uzman (rol bazlı ayrım)</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-users"/></svg>En fazla 2 uzman</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-users"/></svg>Sınırsız uzman</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">10 hazır tema ve canlı renk düzenleme</th>
-                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (5 genel + 5 diyetisyen)</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (5 genel + 5 diyetisyen)</span></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Dinamik randevu takvimi ve canlı saat seçici</th>
-                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (sürükle-bırak, mola/müsaitlik)</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (+ uzman bazlı renkli çoklu takvim)</span></td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Danışan kartı, şifreli T.C./telefon ve Excel aktarma</th>
+                                    <th scope="row">Bağımsız kurulum, yönetici/uzman rol ayrımı ve tek tıkla güncelleme</th>
                                     <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                     <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Otomatik SMS hatırlatma ve şablonlar (NetGSM)</th>
+                                    <th scope="row">Uzman bazlı veri gizliliği (her uzman yalnız kendi danışanını görür)</th>
                                     <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                     <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">KVKK metinleri, blog, hizmetler, SSS ve SEO/Analitik</th>
-                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (GA4, Meta Pixel, JSON-LD)</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (GA4, Meta Pixel, JSON-LD)</span></td>
+                                    <th scope="row">Bir danışanı birden fazla uzmana bağlama</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">Tanıtım Sitesi, Temalar &amp; SEO</th>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Danışan Portalı (e-posta + şifre, dijital onam)</th>
-                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (randevu takibi, talep ve onam imzalama)</span></td>
+                                    <th scope="row">10 hazır tema (5 genel klinik + 5 diyetisyen) ve canlı önizleme</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Uzmana özel şifreli seans notları</th>
-                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (yönetici dahil başkası okuyamaz)</span></td>
+                                    <th scope="row">Renk paleti, logo, iletişim bilgileri ve sayfa bölümü açma/kapama</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Danışan doküman ve ödev paylaşımı</th>
-                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (portaldan dosya paylaşımı ve takip)</span></td>
+                                    <th scope="row">Hizmetler, Hakkımızda, Ekip, SSS, özel sayfalar, iletişim formu ve blog</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Havale/EFT ve IBAN sipariş takibi</th>
-                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (10 haneli özel açıklama kodu, aç/kapa)</span></td>
+                                    <th scope="row">Kapsamlı SEO, Google Analytics 4, Meta Pixel, Search Console ve mobil hızlı iletişim</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">Randevu &amp; Takvim Yönetimi</th>
                                 </tr>
                                 <tr>
-                                    <th scope="row">WhatsApp hatırlatma ve kampanya mesajları</th>
-                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (doğum günü ve geri çağırma mesajları)</span></td>
+                                    <th scope="row">Sürükle-bırak takvim, çalışma saatleri ve mola/müsaitlik yönetimi</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Diyetisyen modülleri (vücut ölçümü, grafik, diyet listesi)</th>
+                                    <th scope="row">Siteden boş saat seçici, online randevu talebi ve toplu tekrarlayan randevu</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Takvimde uzman bazlı renk paleti ve tıklanabilir uzman filtresi</th>
                                     <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
-                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil (diyetisyen mesleğinde aktif)</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Randevu kartı içinden doğrudan şifreli seans notu ekleme/okuma</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">Danışan Yönetimi, Güvenlik &amp; KVKK</th>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danışan kartı, randevu geçmişi, şifreli T.C./telefon ve Excel (.xlsx) içe aktarma</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">KVKK metinleri, merkezde kâğıtsız imza ve 72 saatlik uzaktan dijital onam linki</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">Danışan Portalı &amp; Şifreli Seans Notları</th>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danışan Portalı (e-posta + şifre girişi, randevu takibi, talep, dijital onam, profil)</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Kendi kendine kayıt ve panelden tek tıkla şifre belirleme linki</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Uzmana özel şifreli seans notları (yönetici dahil kimse okuyamaz)</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">SMS, WhatsApp &amp; Otomatik Kampanyalar</th>
+                                </tr>
+                                <tr>
+                                    <th scope="row">SMS hizmeti entegrasyonu, İYS filtresi, şablonlar, otomatik hatırlatma ve tekil SMS</th>
+                                    <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Seçili veya filtrelenmiş danışanlara Toplu SMS gönderimi</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">WhatsApp tek tık randevu hatırlatma ve danışan mesajı</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Doğum günü otomatik kutlama ve uzun süredir gelmeyen danışan kampanyaları</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+
+                                <tr class="compare-group">
+                                    <th colspan="4" scope="colgroup">Doküman, Ödev, Havale/EFT &amp; Meslek Modülleri</th>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danışana dosya, PDF, form ve ödev paylaşımı ile tamamlama takibi</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Havale/EFT &amp; IBAN seans siparişi (10 haneli özel açıklama kodu, aç/kapa)</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Diyetisyen modülleri (görsel vücut ölçümü, 8 metrikli gelişim grafiği, gün bazlı diyet listesi)</th>
+                                    <td><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-pro"><span class="no"><svg class="ico"><use href="#i-x"/></svg>Yok</span></td>
+                                    <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span><span class="diet-tag">(Diyetisyen)</span></td>
                                 </tr>
                                 <tr>
                                     <th scope="row">İlk yıl domain, hosting, SSL ve anahtar teslim kurulum</th>
                                     <td><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
+                                    <td class="col-pro"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                     <td class="col-cms"><span class="yes"><svg class="ico"><use href="#i-check"/></svg>Dahil</span></td>
                                 </tr>
                             </tbody>
@@ -234,12 +391,12 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2 id="gizlilik-baslik">Gizlilik odaklı mimari ve 10 hazır tema</h2>
-                    <p>Sağlık ve danışmanlık verilerinin hassasiyeti düşünülerek tasarlanmış tek kiracılı altyapı.</p>
+                    <p>Sağlık ve danışmanlık verilerinin hassasiyeti düşünülerek tasarlanmış, her kliniğe özel bağımsız altyapı.</p>
                 </div>
 
                 <div class="highlights">
                     <article class="highlight-card">
-                        <h3><svg class="ico"><use href="#i-server"/></svg>Tek kiracılı yapı, aylık SaaS kirası yok</h3>
+                        <h3><svg class="ico"><use href="#i-server"/></svg>Bağımsız yapı, aylık SaaS kirası yok</h3>
                         <p>Her kliniğin kendi alan adı, kendi sunucusu ve yalnızca kendine ait veritabanı vardır. Verileriniz başka kliniklerle aynı ortamda tutulmaz.</p>
                     </article>
 
@@ -250,7 +407,7 @@
 
                     <article class="highlight-card">
                         <h3><svg class="ico"><use href="#i-shield"/></svg>Hassas veri koruması ve KVKK</h3>
-                        <p>T.C. kimlik ve telefon numaraları veritabanında şifreli saklanır. Tam Paket'teki seans notları her uzmana özel anahtarla şifrelenir; portal girişi e-posta ve şifreyle yapılır.</p>
+                        <p>T.C. kimlik ve telefon numaraları veritabanında şifreli saklanır. Profesyonel ve Premium paketlerdeki seans notları her uzmana özel anahtarla şifrelenir; portal girişi e-posta ve şifreyle yapılır.</p>
                     </article>
 
                     <article class="highlight-card">
@@ -312,7 +469,7 @@
 
                 <p class="note" role="note">
                     <svg class="ico"><use href="#i-info"/></svg>
-                    <span>Güncelleme lisansı yalnızca yeni yazılım sürümlerini ve iyileştirmeleri kapsar; teknik destek hizmetinden ve yıllık domain/hosting yenilemesinden bağımsızdır. Temel Paket'ten Tam Paket'e sonradan kolayca geçiş yapılabilir.</span>
+                    <span>Güncelleme lisansı yalnızca yeni yazılım sürümlerini ve iyileştirmeleri kapsar; teknik destek hizmetinden ve yıllık domain/hosting yenilemesinden bağımsızdır. İhtiyacınız büyüdükçe Başlangıç, Profesyonel ve Premium paketler arasında sonradan kolayca geçiş yapılabilir.</span>
                 </p>
             </div>
         </section>
@@ -331,7 +488,7 @@
                     </div>
                     <div>
                         <h3>SMS ve e-posta hesapları</h3>
-                        <p>Otomatik SMS hatırlatmaları kliniğinizin kendi NetGSM hesabı, e-posta bildirimleri ise panelden tanımlanan kendi SMTP ayarlarınız üzerinden çalışır.</p>
+                        <p>Otomatik SMS hatırlatmaları kliniğinizin kendi SMS hizmeti hesabı, e-posta bildirimleri ise yönetim panelinden tanımlanan kendi e-posta ayarlarınız üzerinden çalışır.</p>
                     </div>
                     <div>
                         <h3>KVKK hukuki onayı</h3>
@@ -339,7 +496,7 @@
                     </div>
                     <div>
                         <h3>Kapsam dışı hizmetler</h3>
-                        <p>Kredi kartlı sanal POS entegrasyonu ve profesyonel fotoğraf çekimi paket kapsamı dışındadır. Tam Paket'te isteğe bağlı açılabilen Havale/EFT &amp; IBAN sipariş takibi yer alır.</p>
+                        <p>Kredi kartlı sanal POS entegrasyonu ve profesyonel fotoğraf çekimi paket kapsamı dışındadır. Premium Paket'te isteğe bağlı açılabilen Havale/EFT &amp; IBAN sipariş takibi yer alır.</p>
                     </div>
                 </div>
             </div>
@@ -350,9 +507,9 @@
             <div class="wrap ps-cta-inner">
                 <div>
                     <h2 id="kl-iletisim-baslik">Kliniğiniz için demo ve teklif alın</h2>
-                    <p>Temel veya Tam paket hakkında detaylı bilgi almak, canlı temaları incelemek ve kliniğinize özel teklif istemek için WhatsApp'tan yazabilirsiniz.</p>
+                    <p>Başlangıç, Profesyonel veya Premium paket hakkında detaylı bilgi almak, canlı temaları incelemek ve lansmana özel %25 indirimli teklif istemek için WhatsApp'tan yazabilirsiniz.</p>
                 </div>
-                <a class="btn btn-ink" href="https://wa.me/905453551531?text=Merhaba%2C%20Klinik%20Paketleri%20(Temel%20%2F%20Tam)%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-ink" href="https://wa.me/905453551531?text=Merhaba%2C%20Lansmana%20%C3%96zel%20%2525%20%C4%B0ndirimli%20Klinik%20Paketleri%20(Ba%C5%9Flang%C4%B1%C3%A7%20%2F%20Profesyonel%20%2F%20Premium)%20hakk%C4%B1nda%20bilgi%20ve%20demo%20talep%20ediyorum." target="_blank" rel="noopener noreferrer">
                     <svg class="ico"><use href="#i-wa"/></svg>
                     WhatsApp'tan yazın
                 </a>
