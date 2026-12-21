@@ -270,13 +270,21 @@ class SiteAndLegacyRoutesTest extends TestCase
         file_put_contents($testFile, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='));
 
         try {
+            $this->assertStringEndsWith('/uploads/apps/test-logo-fallback.png', \Illuminate\Support\Facades\Storage::disk('public')->url('apps/test-logo-fallback.png'));
+
+            $this->get('/uploads/apps/test-logo-fallback.png')
+                ->assertOk()
+                ->assertHeader('Content-Type', 'image/png');
+
             $this->get('/storage/apps/test-logo-fallback.png')
                 ->assertOk()
                 ->assertHeader('Content-Type', 'image/png');
 
+            $this->get('/uploads/.gitignore')->assertNotFound();
+            $this->get('/uploads/../.gitignore')->assertNotFound();
+            $this->get('/uploads/apps/non-existent-file.png')->assertNotFound();
             $this->get('/storage/.gitignore')->assertNotFound();
             $this->get('/storage/../.gitignore')->assertNotFound();
-            $this->get('/storage/apps/non-existent-file.png')->assertNotFound();
         } finally {
             @unlink($testFile);
         }
