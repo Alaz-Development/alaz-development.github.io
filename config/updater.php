@@ -4,7 +4,7 @@ return [
     'fallback_version' => env('APP_VERSION', '1.0.0'),
 
     'github_owner' => env('UPDATER_GITHUB_OWNER', 'Alaz-Development'),
-    'github_repo' => env('UPDATER_GITHUB_REPO', 'alazdev.github.io'),
+    'github_repo' => env('UPDATER_GITHUB_REPO', 'alaz-development.github.io'),
     'github_token' => env('UPDATER_GITHUB_TOKEN'),
 
     'asset_pattern' => env('UPDATER_ASSET_PATTERN', 'alaz-web-*.zip'),
