@@ -1,0 +1,150 @@
+name: Build & Publish Release Package
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.1.0)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-publish
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, openssl, curl, intl, zip, bcmath, xml, fileinfo, ctype, json
+          tools: composer:v2
+
+      - name: Determine release tag automatically
+        id: meta
+        run: |
+          git fetch --tags --force
+
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          if [ "${{ github.event_name }}" = "push" ] && [[ "${{ github.ref }}" == refs/heads/* ]]; then
+            if [[ "$COMMIT_MSG" == *"[skip release]"* ]]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            EXISTING_HEAD_TAG=$(git tag --points-at HEAD 'v[0-9]*.[0-9]*.[0-9]*' | sort -V | tail -n 1)
+            if [ -n "$EXISTING_HEAD_TAG" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            LATEST_TAG=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+            JSON_VER=$(php -r '$d = @json_decode(@file_get_contents("version.json"), true); echo is_string($d["version"] ?? null) ? ltrim(trim($d["version"]), "vV") : "";')
+
+            if [ -z "$LATEST_TAG" ]; then
+              TAG="v${JSON_VER:-1.0.0}"
+            else
+              LATEST_VER="${LATEST_TAG#v}"
+              USE_JSON=$(php -r 'echo ($argv[1] !== "" && version_compare($argv[1], $argv[2], ">")) ? "1" : "0";' "$JSON_VER" "$LATEST_VER")
+              if [ "$USE_JSON" = "1" ]; then
+                TAG="v${JSON_VER}"
+              else
+                IFS='.' read -r MAJOR MINOR PATCH <<< "$LATEST_VER"
+                PATCH=$((PATCH + 1))
+                TAG="v${MAJOR}.${MINOR}.${PATCH}"
+              fi
+            fi
+          fi
+
+          VERSION="${TAG#v}"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Composer production dependencies (includes vendor/)
+        if: steps.meta.outputs.skip != 'true'
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Publish Filament assets & build clean manifest
+        if: steps.meta.outputs.skip != 'true'
+        run: |
+          rm -f bootstrap/cache/*.php
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan package:discover --ansi
+          php artisan filament:assets
+          rm -f bootstrap/cache/config.php bootstrap/cache/routes-*.php bootstrap/cache/events.php
+          rm -f .env
+
+      - name: Stamp version.json
+        if: steps.meta.outputs.skip != 'true'
+        run: |
+          cat <<EOF > version.json
+          {
+              "version": "${{ steps.meta.outputs.version }}",
+              "released_at": "$(date -u +%Y-%m-%d)"
+          }
+          EOF
+
+      - name: Package shared-hosting release ZIP (including vendor/)
+        if: steps.meta.outputs.skip != 'true'
+        run: |
+          ARCHIVE="alaz-web-${{ steps.meta.outputs.tag }}.zip"
+          zip -r -q "$ARCHIVE" . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "node_modules/*" \
+            -x "tests/*" \
+            -x ".env" \
+            -x ".env.*" \
+            -x "storage/logs/*.log" \
+            -x "storage/app/installed.lock" \
+            -x "storage/app/updater/*" \
+            -x "storage/framework/cache/data/*" \
+            -x "storage/framework/sessions/*" \
+            -x "storage/framework/views/*.php" \
+            -x "database/*.sqlite" \
+            -x "database/*.sqlite3" \
+            -x "database/*.db" \
+            -x "bootstrap/cache/config.php" \
+            -x "bootstrap/cache/routes-*.php" \
+            -x "bootstrap/cache/events.php" \
+            -x "public/storage" \
+            -x ".phpunit*" \
+            -x "*.zip"
+          sha256sum "$ARCHIVE" | awk '{print $1}' > "${ARCHIVE}.sha256"
+
+      - name: Create GitHub Release with full vendor package
+        if: steps.meta.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Release ${{ steps.meta.outputs.tag }}"
+          generate_release_notes: true
+          files: |
+            alaz-web-${{ steps.meta.outputs.tag }}.zip
+            alaz-web-${{ steps.meta.outputs.tag }}.zip.sha256
