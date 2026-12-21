@@ -51,5 +51,5 @@ Route::get('/storage/{path}', [SiteController::class, 'publicStorage'])
 
 // Tüm Yasal Sözleşmeler (gizlilik-sozlesmesi, kullanim-kosullari, kvkk, *-gizlilik, *-kosullar) ve Özel Sayfalar
 Route::get('/{slug}', [SiteController::class, 'page'])
-    ->where('slug', '^(?!admin(?:/|$)|livewire(?:/|$)|filament(?:/|$)|install(?:/|$)|up$|storage(?:/|$)|uploads(?:/|$)|assets(?:/|$))[A-Za-z0-9\-_]+$')
+    ->where('slug', '^(?!admin(?:/|$)|api(?:/|$)|livewire(?:/|$)|filament(?:/|$)|install(?:/|$)|up$|storage(?:/|$)|uploads(?:/|$)|assets(?:/|$))[A-Za-z0-9\-_]+$')
     ->name('page.show');

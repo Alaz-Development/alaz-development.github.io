@@ -1,6 +1,7 @@
 @php
     $isKlinik = $quoteType === 'klinik_quote';
-    $defaultRef = strtoupper(trim((string) request()->query('ref', '')));
+    $refScope = $isKlinik ? 'klinik' : 'petshop';
+    $defaultRef = strtoupper(trim((string) (request()->query('ref') ?: request()->cookie(\App\Http\Middleware\CaptureReferralCode::COOKIE_NAME, ''))));
 @endphp
 
 <section id="teklif-formu" class="quote-section" aria-labelledby="teklif-baslik">
@@ -148,7 +149,8 @@
 
                     <div class="alaz-field">
                         <label for="q_ref">Referans Kodu (Varsa)</label>
-                        <input id="q_ref" name="referral_code" type="text" value="{{ old('referral_code', $defaultRef) }}" placeholder="Örn: ALAZ-XXXX" style="text-transform:uppercase;">
+                        <input id="q_ref" name="referral_code" type="text" value="{{ old('referral_code', $defaultRef) }}" placeholder="Örn: ALAZ-XXXX" style="text-transform:uppercase;" data-ref-scope="{{ $refScope }}" autocomplete="off">
+                        <div id="q_ref_status" style="margin-top:.35rem; font-size:.82rem; font-weight:500; min-height:1.1rem;" aria-live="polite"></div>
                     </div>
 
                     <div class="alaz-field is-full">
@@ -201,6 +203,52 @@
             if (pkg) selectPkg(pkg);
         });
     });
+
+    var refInput = document.getElementById('q_ref');
+    var refStatus = document.getElementById('q_ref_status');
+    if (refInput && refStatus) {
+        var refTimer = null;
+        var validateUrl = @json(route('api.referrals.validate'));
+        var refScope = refInput.getAttribute('data-ref-scope') || 'all';
+
+        function checkReferralCode(raw) {
+            var code = (raw || '').trim().toUpperCase();
+            if (!code) {
+                refStatus.textContent = '';
+                refStatus.style.color = '';
+                return;
+            }
+            refStatus.textContent = 'Referans kodu doğrulanıyor...';
+            refStatus.style.color = '#64748b';
+
+            fetch(validateUrl + '?code=' + encodeURIComponent(code) + '&scope=' + encodeURIComponent(refScope), {
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data && data.valid) {
+                        refStatus.textContent = '✓ ' + (data.message || 'Geçerli referans kodu.');
+                        refStatus.style.color = '#15803d';
+                    } else {
+                        refStatus.textContent = '✕ ' + ((data && data.message) || 'Geçersiz referans kodu.');
+                        refStatus.style.color = '#b91c1c';
+                    }
+                })
+                .catch(function () {
+                    refStatus.textContent = '';
+                });
+        }
+
+        refInput.addEventListener('input', function () {
+            clearTimeout(refTimer);
+            var val = refInput.value;
+            refTimer = setTimeout(function () { checkReferralCode(val); }, 350);
+        });
+
+        if (refInput.value.trim() !== '') {
+            checkReferralCode(refInput.value);
+        }
+    }
 })();
 </script>
 @endpush

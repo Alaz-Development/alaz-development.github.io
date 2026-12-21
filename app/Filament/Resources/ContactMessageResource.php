@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Enums\ContactMessageStatus;
 use App\Enums\ContactMessageType;
+use App\Enums\ReferralUsageStatus;
 use App\Filament\Resources\ContactMessageResource\Pages;
 use App\Models\ContactMessage;
 use BackedEnum;
@@ -17,6 +18,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -115,6 +117,34 @@ class ContactMessageResource extends Resource
                             ->disabled(),
                     ]),
 
+                Section::make('Referans & Komisyon Takibi')
+                    ->columns(2)
+                    ->visible(fn (?ContactMessage $record): bool => $record !== null && (filled($record->referral_code) || $record->referral_code_id !== null))
+                    ->schema([
+                        TextInput::make('discount_snapshot')
+                            ->label('Uygulanan İndirim')
+                            ->disabled(),
+                        Select::make('referral_status')
+                            ->label('Referans Durumu')
+                            ->options(ReferralUsageStatus::class)
+                            ->default(ReferralUsageStatus::Pending),
+                        TextInput::make('sale_amount')
+                            ->label('Satış Tutarı (TL)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function (?string $state, Set $set, ?ContactMessage $record): void {
+                                if ($record?->referralCode !== null && is_numeric($state)) {
+                                    $set('commission_amount', $record->referralCode->calculateCommission((float) $state));
+                                }
+                            }),
+                        TextInput::make('commission_amount')
+                            ->label('Hak Edilen Komisyon (TL)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->helperText('Satış tutarı girildiğinde referans kodunun oranına göre otomatik hesaplanır; isterseniz elle düzenleyebilirsiniz.'),
+                    ]),
+
                 Section::make('Mesaj & Yönetici Notları')
                     ->schema([
                         TextInput::make('subject')
@@ -156,6 +186,11 @@ class ContactMessageResource extends Resource
                     ->label('Referans')
                     ->badge()
                     ->color('success')
+                    ->placeholder('—')
+                    ->toggleable(),
+                TextColumn::make('referral_status')
+                    ->label('Ref. Durumu')
+                    ->badge()
                     ->placeholder('—')
                     ->toggleable(),
                 TextColumn::make('created_at')

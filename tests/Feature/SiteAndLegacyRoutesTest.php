@@ -112,6 +112,17 @@ class SiteAndLegacyRoutesTest extends TestCase
 
     public function test_contact_and_package_quote_forms_save_to_database(): void
     {
+        \App\Models\ReferralCode::query()->create([
+            'code' => 'ALAZ-REF1',
+            'owner_name' => 'Dr. Mehmet Kaya',
+            'scope' => \App\Enums\ReferralScope::Klinik,
+            'discount_type' => \App\Enums\ReferralRewardType::Percent,
+            'discount_value' => 10,
+            'commission_type' => \App\Enums\ReferralRewardType::Percent,
+            'commission_value' => 10,
+            'is_active' => true,
+        ]);
+
         $this->from('/klinik-paketleri')->post('/iletisim-gonder', [
             'type' => 'klinik_quote',
             'name' => 'Uzm. Psk. Ayşe Yılmaz',
@@ -175,6 +186,7 @@ class SiteAndLegacyRoutesTest extends TestCase
         $this->actingAs($user)->get('/admin/pages')->assertOk();
         $this->actingAs($user)->get('/admin/posts')->assertOk();
         $this->actingAs($user)->get('/admin/contact-messages')->assertOk();
+        $this->actingAs($user)->get('/admin/referral-codes')->assertOk();
         $this->actingAs($user)->get('/admin/faqs')->assertOk();
         $this->actingAs($user)->get('/admin/site-settings')->assertOk();
     }

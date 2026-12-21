@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Enums\ContactMessageStatus;
 use App\Enums\ContactMessageType;
+use App\Enums\ReferralUsageStatus;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use App\Models\ReferralCode;
 use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -48,6 +50,28 @@ class ContactController extends Controller
             'kvkk_accepted.accepted' => 'Devam etmek için KVKK Aydınlatma Metni\'ni onaylamanız gerekir.',
         ]);
 
+        $referralCodeModel = null;
+        $normalizedRef = isset($validated['referral_code']) && trim($validated['referral_code']) !== ''
+            ? ReferralCode::normalizeCode($validated['referral_code'])
+            : null;
+
+        if ($normalizedRef !== null && $normalizedRef !== '') {
+            $referralCodeModel = ReferralCode::findByCode($normalizedRef);
+
+            if ($referralCodeModel === null) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['referral_code' => 'Girdiğiniz referans kodu geçersiz. Kodu kontrol edin veya boş bırakın.']);
+            }
+
+            $check = $referralCodeModel->validateForScope($validated['type']);
+            if (! $check['valid']) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['referral_code' => $check['message']]);
+            }
+        }
+
         $contactMessage = ContactMessage::query()->create([
             'type' => ContactMessageType::from($validated['type']),
             'status' => ContactMessageStatus::New,
@@ -63,15 +87,20 @@ class ContactController extends Controller
             'existing_site_url' => isset($validated['existing_site_url']) ? trim($validated['existing_site_url']) : null,
             'preferred_contact' => $validated['preferred_contact'] ?? null,
             'timeline' => $validated['timeline'] ?? null,
-            'referral_code' => isset($validated['referral_code']) && trim($validated['referral_code']) !== ''
-                ? strtoupper(trim($validated['referral_code']))
-                : null,
+            'referral_code' => $referralCodeModel?->code,
+            'referral_code_id' => $referralCodeModel?->id,
+            'referral_status' => $referralCodeModel !== null ? ReferralUsageStatus::Pending : null,
+            'discount_snapshot' => $referralCodeModel?->discountLabel(),
             'message' => trim($validated['message']),
             'kvkk_accepted' => true,
             'source_url' => $request->headers->get('referer'),
             'ip_address' => $request->ip(),
             'user_agent' => mb_substr((string) $request->userAgent(), 0, 500),
         ]);
+
+        if ($referralCodeModel !== null) {
+            $referralCodeModel->increment('uses_count');
+        }
 
         if ((bool) SiteSetting::getValue('send_email_notifications', true)) {
             $recipient = (string) SiteSetting::getValue('notification_email', SiteSetting::getValue('contact_email', ''));
