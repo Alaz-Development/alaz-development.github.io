@@ -164,6 +164,13 @@ class InstallerController extends Controller
             'admin_name' => ['required', 'string', 'max:255'],
             'admin_email' => ['required', 'email', 'max:255'],
             'admin_password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'admin_name.required' => 'Yönetici adı zorunludur.',
+            'admin_email.required' => 'Yönetici e-posta adresi zorunludur.',
+            'admin_email.email' => 'Geçerli bir e-posta adresi girin.',
+            'admin_password.required' => 'Şifre belirlemeniz zorunludur.',
+            'admin_password.confirmed' => 'Şifreler birbiriyle eşleşmiyor.',
+            'admin_password.min' => 'Şifre en az 8 karakter olmalıdır.',
         ]);
 
         try {
@@ -187,14 +194,18 @@ class InstallerController extends Controller
 
             Artisan::call('migrate', ['--force' => true]);
 
-            if (! User::query()->exists()) {
-                User::query()->create([
-                    'name' => trim($validated['admin_name']),
-                    'email' => mb_strtolower(trim($validated['admin_email'])),
-                    'password' => Hash::make($validated['admin_password']),
-                    'email_verified_at' => now(),
-                ]);
+            if (User::query()->exists()) {
+                return back()
+                    ->withInput($request->except(['admin_password', 'admin_password_confirmation']))
+                    ->withErrors(['install' => 'Bu veritabanında zaten bir yönetici hesabı bulunuyor. Mevcut hesaplar kurulum sihirbazı ile değiştirilemez.']);
             }
+
+            User::query()->create([
+                'name' => trim($validated['admin_name']),
+                'email' => mb_strtolower(trim($validated['admin_email'])),
+                'password' => Hash::make($validated['admin_password']),
+                'email_verified_at' => now(),
+            ]);
 
             Artisan::call('db:seed', ['--class' => AlazContentSeeder::class, '--force' => true]);
 

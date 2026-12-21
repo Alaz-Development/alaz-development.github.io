@@ -210,4 +210,51 @@ class SiteAndLegacyRoutesTest extends TestCase
         $this->assertTrue($info['includes_vendor']);
         $this->assertNotNull($info['checksum_url']);
     }
+
+    public function test_installer_runs_without_default_admin_and_creates_custom_admin(): void
+    {
+        config(['updater.enforce_installer_in_tests' => true]);
+
+        $this->get('/')->assertRedirect('/install');
+        $this->get('/app-ads.txt')->assertOk();
+        $this->get('/install')->assertOk()->assertSee('Sunucu Gereksinimleri');
+        $this->get('/install/database')->assertOk();
+
+        $this->withSession([
+            'installer_db' => [
+                'app_name' => 'Alaz Development',
+                'app_url' => 'https://alazdevelopment.com',
+                'db_connection' => 'sqlite',
+                'db_database' => ':memory:',
+            ],
+        ])->get('/install/admin')
+            ->assertOk()
+            ->assertDontSee('AlazAdmin2026!')
+            ->assertDontSee('admin@alazdevelopment.com');
+
+        $this->withSession([
+            'installer_db' => [
+                'app_name' => 'Alaz Development',
+                'app_url' => 'https://alazdevelopment.com',
+                'db_connection' => 'sqlite',
+                'db_database' => ':memory:',
+            ],
+        ])->post('/install/finish', [
+            'admin_name' => 'Mert Alaz',
+            'admin_email' => 'mert@alazdevelopment.com',
+            'admin_password' => 'CokGucluSifre2026!',
+            'admin_password_confirmation' => 'CokGucluSifre2026!',
+        ])->assertRedirect('/install/complete');
+
+        $this->assertDatabaseHas('users', [
+            'name' => 'Mert Alaz',
+            'email' => 'mert@alazdevelopment.com',
+        ]);
+        $this->assertDatabaseMissing('users', [
+            'email' => 'admin@alazdevelopment.com',
+        ]);
+
+        // Cleanup lock file created by test
+        @unlink(\App\Services\InstallerService::lockPath());
+    }
 }

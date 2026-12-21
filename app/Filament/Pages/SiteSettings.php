@@ -271,7 +271,9 @@ class SiteSettings extends Page implements HasSchemas
         SiteSetting::setMany($state, 'general');
 
         if (isset($state['app_ads_txt']) && is_string($state['app_ads_txt'])) {
-            @File::put(public_path('app-ads.txt'), trim($state['app_ads_txt']));
+            $cleanAppAds = trim($state['app_ads_txt']);
+            @File::put(public_path('app-ads.txt'), $cleanAppAds);
+            @File::put(base_path('app-ads.txt'), $cleanAppAds);
         }
 
         Notification::make()

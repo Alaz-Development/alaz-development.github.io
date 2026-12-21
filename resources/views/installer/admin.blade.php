@@ -2,7 +2,7 @@
 @section('title', 'Yönetici Hesabı')
 @section('content')
     <h1>Yönetici Hesabı Oluştur</h1>
-    <p class="sub">Kurulum tamamlandığında tablolar oluşturulacak ve tüm mevcut uygulama/sözleşme içerikleri otomatik yüklenecektir.</p>
+    <p class="sub">Admin paneline giriş için kendi yönetici bilgilerinizi belirleyin. Sistemde varsayılan veya sabit bir admin şifresi bulunmaz.</p>
 
     @if ($errors->any())
         <div class="alert alert-danger">
@@ -12,24 +12,24 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('installer.finish') }}">
+    <form method="POST" action="{{ route('installer.finish') }}" autocomplete="off">
         @csrf
         <div class="field">
-            <label>Yönetici Ad Soyad</label>
-            <input name="admin_name" value="{{ old('admin_name', 'Alaz Admin') }}" required>
+            <label for="admin_name">Yönetici Ad Soyad *</label>
+            <input id="admin_name" name="admin_name" type="text" value="{{ old('admin_name') }}" placeholder="Adınız Soyadınız" required>
         </div>
         <div class="field">
-            <label>Yönetici E-posta</label>
-            <input name="admin_email" type="email" value="{{ old('admin_email', 'info@alazdevelopment.com') }}" required>
+            <label for="admin_email">Yönetici E-posta Adresi *</label>
+            <input id="admin_email" name="admin_email" type="email" value="{{ old('admin_email') }}" placeholder="yonetici@alanadiniz.com" required>
         </div>
         <div class="row">
             <div class="field">
-                <label>Şifre (en az 8 karakter)</label>
-                <input name="admin_password" type="password" required>
+                <label for="admin_password">Şifre (en az 8 karakter) *</label>
+                <input id="admin_password" name="admin_password" type="password" placeholder="Güçlü bir şifre girin" required>
             </div>
             <div class="field">
-                <label>Şifre Tekrar</label>
-                <input name="admin_password_confirmation" type="password" required>
+                <label for="admin_password_confirmation">Şifre Tekrar *</label>
+                <input id="admin_password_confirmation" name="admin_password_confirmation" type="password" placeholder="Şifreyi tekrar girin" required>
             </div>
         </div>
         <div class="actions">

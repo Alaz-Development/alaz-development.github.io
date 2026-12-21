@@ -157,6 +157,7 @@ jobs:
             -x "storage/*" \
             -x "public/storage" \
             -x "public/app-ads.txt" \
+            -x "app-ads.txt" \
             -x "database/*.sqlite" \
             -x "database/*.sqlite3" \
             -x "database/*.db" \

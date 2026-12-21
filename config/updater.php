@@ -22,6 +22,7 @@ return [
         'storage',
         'public/storage',
         'public/app-ads.txt',
+        'app-ads.txt',
     ],
 
     'app_installed' => (bool) env('APP_INSTALLED', false),
