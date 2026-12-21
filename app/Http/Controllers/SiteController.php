@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class SiteController extends Controller
 {
@@ -171,5 +172,38 @@ class SiteController extends Controller
             : (string) SiteSetting::getValue('app_ads_txt', 'google.com, pub-2171908341466488, DIRECT, f08c47fec0942fa0');
 
         return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    public function publicStorage(string $path): BinaryFileResponse
+    {
+        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
+
+        if (
+            $cleanPath === ''
+            || str_contains($cleanPath, '..')
+            || str_contains($cleanPath, "\0")
+            || str_starts_with($cleanPath, '.')
+            || str_contains($cleanPath, '/.')
+        ) {
+            abort(404);
+        }
+
+        $publicRoot = realpath(storage_path('app/public'));
+        if ($publicRoot === false) {
+            abort(404);
+        }
+
+        $fullPath = realpath($publicRoot.DIRECTORY_SEPARATOR.$cleanPath);
+        if (
+            $fullPath === false
+            || ! str_starts_with($fullPath, $publicRoot.DIRECTORY_SEPARATOR)
+            || ! is_file($fullPath)
+        ) {
+            abort(404);
+        }
+
+        return response()->file($fullPath, [
+            'Cache-Control' => 'public, max-age=31536000',
+        ]);
     }
 }

@@ -257,4 +257,32 @@ class SiteAndLegacyRoutesTest extends TestCase
         // Cleanup lock file created by test
         @unlink(\App\Services\InstallerService::lockPath());
     }
+
+    public function test_public_storage_fallback_serves_uploaded_files_and_blocks_traversal(): void
+    {
+        $testDir = storage_path('app/public/apps');
+        if (! is_dir($testDir)) {
+            mkdir($testDir, 0755, true);
+        }
+
+        $testFile = $testDir.DIRECTORY_SEPARATOR.'test-logo-fallback.png';
+        // Minimal valid 1x1 PNG
+        file_put_contents($testFile, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='));
+
+        try {
+            $this->get('/storage/apps/test-logo-fallback.png')
+                ->assertOk()
+                ->assertHeader('Content-Type', 'image/png');
+
+            $this->get('/storage/.gitignore')->assertNotFound();
+            $this->get('/storage/../.gitignore')->assertNotFound();
+            $this->get('/storage/apps/non-existent-file.png')->assertNotFound();
+        } finally {
+            @unlink($testFile);
+        }
+
+        $htaccess = (string) file_get_contents(base_path('.htaccess'));
+        $this->assertStringNotContainsString('|storage|', $htaccess);
+        $this->assertStringContainsString('^storage/(app|framework|logs)/', $htaccess);
+    }
 }

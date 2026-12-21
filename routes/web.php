@@ -40,6 +40,11 @@ Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SiteController::class, 'robots'])->name('robots');
 Route::get('/app-ads.txt', [SiteController::class, 'appAds'])->name('app-ads');
 
+// Paylaşımlı hosting (symlink/artisan olmadan) için public storage medya servisi
+Route::get('/storage/{path}', [SiteController::class, 'publicStorage'])
+    ->where('path', '.*')
+    ->name('storage.public');
+
 // Tüm Yasal Sözleşmeler (gizlilik-sozlesmesi, kullanim-kosullari, kvkk, *-gizlilik, *-kosullar) ve Özel Sayfalar
 Route::get('/{slug}', [SiteController::class, 'page'])
     ->where('slug', '^(?!admin(?:/|$)|livewire(?:/|$)|filament(?:/|$)|install(?:/|$)|up$|storage(?:/|$)|assets(?:/|$))[A-Za-z0-9\-_]+$')
