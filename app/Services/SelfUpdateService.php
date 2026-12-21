@@ -629,8 +629,8 @@ class SelfUpdateService
     {
         $tagName = (string) ($payload['tag_name'] ?? '');
         $version = self::normalizeVersion($tagName);
-        $assetPattern = trim((string) config('updater.asset_pattern', 'alaz-web-*.zip'));
-        $checksumPattern = trim((string) config('updater.checksum_pattern', 'alaz-web-*.zip.sha256'));
+        $assetPattern = trim((string) config('updater.asset_pattern', 'alaz-web-*-update.zip'));
+        $checksumPattern = trim((string) config('updater.checksum_pattern', 'alaz-web-*-update.zip.sha256'));
 
         $includesVendor = false;
         $downloadType = 'zipball';

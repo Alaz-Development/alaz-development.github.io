@@ -7,8 +7,8 @@ return [
     'github_repo' => env('UPDATER_GITHUB_REPO', 'alaz-development.github.io'),
     'github_token' => env('UPDATER_GITHUB_TOKEN'),
 
-    'asset_pattern' => env('UPDATER_ASSET_PATTERN', 'alaz-web-*.zip'),
-    'checksum_pattern' => env('UPDATER_CHECKSUM_PATTERN', 'alaz-web-*.zip.sha256'),
+    'asset_pattern' => env('UPDATER_ASSET_PATTERN', 'alaz-web-*-update.zip'),
+    'checksum_pattern' => env('UPDATER_CHECKSUM_PATTERN', 'alaz-web-*-update.zip.sha256'),
     'allow_zipball_fallback' => (bool) env('UPDATER_ALLOW_ZIPBALL_FALLBACK', true),
     'cache_minutes' => (int) env('UPDATER_CACHE_MINUTES', 15),
 

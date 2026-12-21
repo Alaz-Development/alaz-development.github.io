@@ -27,6 +27,7 @@
 /database/*.db
 /storage/app/installed.lock
 /storage/app/updater
+/dist-releases
 Homestead.json
 Homestead.yaml
 Thumbs.db

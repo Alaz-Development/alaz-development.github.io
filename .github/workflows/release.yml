@@ -109,17 +109,25 @@ jobs:
           }
           EOF
 
-      - name: Package shared-hosting release ZIP (including vendor/)
+      - name: Package INSTALL & UPDATE release ZIPs (both include vendor/)
         if: steps.meta.outputs.skip != 'true'
         run: |
-          ARCHIVE="alaz-web-${{ steps.meta.outputs.tag }}.zip"
-          zip -r -q "$ARCHIVE" . \
+          mkdir -p dist-releases
+          TAG="${{ steps.meta.outputs.tag }}"
+          INSTALL_ZIP="dist-releases/alaz-web-${TAG}-install.zip"
+          UPDATE_ZIP="dist-releases/alaz-web-${TAG}-update.zip"
+
+          # 1) INSTALL paketi: sıfırdan cPanel/public_html kurulumu için tam paket (vendor/ dahil)
+          zip -r -q "$INSTALL_ZIP" . \
+            -x "dist-releases/*" \
             -x ".git/*" \
             -x ".github/*" \
+            -x ".claude/*" \
             -x "node_modules/*" \
             -x "tests/*" \
             -x ".env" \
-            -x ".env.*" \
+            -x ".env.local" \
+            -x ".env.production" \
             -x "storage/logs/*.log" \
             -x "storage/app/installed.lock" \
             -x "storage/app/updater/*" \
@@ -135,9 +143,38 @@ jobs:
             -x "public/storage" \
             -x ".phpunit*" \
             -x "*.zip"
-          sha256sum "$ARCHIVE" | awk '{print $1}' > "${ARCHIVE}.sha256"
 
-      - name: Create GitHub Release with full vendor package
+          # 2) UPDATE paketi: mevcut siteyi ZIP veya Admin Panel Updater ile güncellemek için (vendor/ dahil; .env, storage, app-ads.txt hariç)
+          zip -r -q "$UPDATE_ZIP" . \
+            -x "dist-releases/*" \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x ".claude/*" \
+            -x "node_modules/*" \
+            -x "tests/*" \
+            -x ".env" \
+            -x ".env.*" \
+            -x "storage/*" \
+            -x "public/storage" \
+            -x "public/app-ads.txt" \
+            -x "database/*.sqlite" \
+            -x "database/*.sqlite3" \
+            -x "database/*.db" \
+            -x "bootstrap/cache/config.php" \
+            -x "bootstrap/cache/routes-*.php" \
+            -x "bootstrap/cache/events.php" \
+            -x ".phpunit*" \
+            -x "*.zip"
+
+          (
+            cd dist-releases
+            sha256sum "alaz-web-${TAG}-install.zip" | awk '{print $1}' > "alaz-web-${TAG}-install.zip.sha256"
+            sha256sum "alaz-web-${TAG}-update.zip" | awk '{print $1}' > "alaz-web-${TAG}-update.zip.sha256"
+            sha256sum "alaz-web-${TAG}-install.zip" "alaz-web-${TAG}-update.zip" > SHA256SUMS.txt
+          )
+          ls -lh dist-releases/
+
+      - name: Create GitHub Release with INSTALL & UPDATE packages
         if: steps.meta.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
         with:
@@ -145,6 +182,10 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: "Release ${{ steps.meta.outputs.tag }}"
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
-            alaz-web-${{ steps.meta.outputs.tag }}.zip
-            alaz-web-${{ steps.meta.outputs.tag }}.zip.sha256
+            dist-releases/alaz-web-${{ steps.meta.outputs.tag }}-install.zip
+            dist-releases/alaz-web-${{ steps.meta.outputs.tag }}-install.zip.sha256
+            dist-releases/alaz-web-${{ steps.meta.outputs.tag }}-update.zip
+            dist-releases/alaz-web-${{ steps.meta.outputs.tag }}-update.zip.sha256
+            dist-releases/SHA256SUMS.txt

@@ -191,12 +191,12 @@ class SiteAndLegacyRoutesTest extends TestCase
                 'zipball_url' => 'https://api.github.com/repos/Alaz-Development/alazdev.github.io/zipball/v1.2.0',
                 'assets' => [
                     [
-                        'name' => 'alaz-web-v1.2.0.zip',
+                        'name' => 'alaz-web-v1.2.0-update.zip',
                         'url' => 'https://api.github.com/repos/Alaz-Development/alazdev.github.io/releases/assets/1',
                         'size' => 10485760,
                     ],
                     [
-                        'name' => 'alaz-web-v1.2.0.zip.sha256',
+                        'name' => 'alaz-web-v1.2.0-update.zip.sha256',
                         'url' => 'https://api.github.com/repos/Alaz-Development/alazdev.github.io/releases/assets/2',
                     ],
                 ],
